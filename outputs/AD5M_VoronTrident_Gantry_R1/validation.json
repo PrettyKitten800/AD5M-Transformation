@@ -1,0 +1,864 @@
+{
+  "parts": [
+    {
+      "name": "VT_Right_YRail_Spacer_Front",
+      "source": "Native BREP",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 25023.99,
+      "bbox": {
+        "x": [
+          159.0,
+          175.0
+        ],
+        "y": [
+          -151.5,
+          -52.0
+        ],
+        "z": [
+          304.23,
+          320.73
+        ]
+      },
+      "step": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Right_YRail_Spacer_Front.step",
+      "stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Right_YRail_Spacer_Front.stl",
+      "print_pose_stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts_print_pose\\VT_Right_YRail_Spacer_Front_PrintPose.stl"
+    },
+    {
+      "name": "VT_Right_YRail_Spacer_Mid",
+      "source": "Native BREP",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 25318.61,
+      "bbox": {
+        "x": [
+          159.0,
+          175.0
+        ],
+        "y": [
+          -51.0,
+          48.0
+        ],
+        "z": [
+          304.23,
+          320.73
+        ]
+      },
+      "step": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Right_YRail_Spacer_Mid.step",
+      "stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Right_YRail_Spacer_Mid.stl",
+      "print_pose_stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts_print_pose\\VT_Right_YRail_Spacer_Mid_PrintPose.stl"
+    },
+    {
+      "name": "VT_Right_YRail_Spacer_Rear",
+      "source": "Native BREP",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 25378.66,
+      "bbox": {
+        "x": [
+          159.0,
+          175.0
+        ],
+        "y": [
+          49.0,
+          148.5
+        ],
+        "z": [
+          304.23,
+          320.73
+        ]
+      },
+      "step": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Right_YRail_Spacer_Rear.step",
+      "stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Right_YRail_Spacer_Rear.stl",
+      "print_pose_stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts_print_pose\\VT_Right_YRail_Spacer_Rear_PrintPose.stl"
+    },
+    {
+      "name": "VT_Left_YRail_Spacer_Front",
+      "source": "Native BREP",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 9512.15,
+      "bbox": {
+        "x": [
+          -175.0,
+          -159.0
+        ],
+        "y": [
+          -151.5,
+          -52.0
+        ],
+        "z": [
+          314.23,
+          320.73
+        ]
+      },
+      "step": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Left_YRail_Spacer_Front.step",
+      "stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Left_YRail_Spacer_Front.stl",
+      "print_pose_stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts_print_pose\\VT_Left_YRail_Spacer_Front_PrintPose.stl"
+    },
+    {
+      "name": "VT_Left_YRail_Spacer_Mid",
+      "source": "Native BREP",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 9886.78,
+      "bbox": {
+        "x": [
+          -175.0,
+          -159.0
+        ],
+        "y": [
+          -51.0,
+          48.0
+        ],
+        "z": [
+          314.23,
+          320.73
+        ]
+      },
+      "step": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Left_YRail_Spacer_Mid.step",
+      "stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Left_YRail_Spacer_Mid.stl",
+      "print_pose_stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts_print_pose\\VT_Left_YRail_Spacer_Mid_PrintPose.stl"
+    },
+    {
+      "name": "VT_Left_YRail_Spacer_Rear",
+      "source": "Native BREP",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 9866.83,
+      "bbox": {
+        "x": [
+          -175.0,
+          -159.0
+        ],
+        "y": [
+          49.0,
+          148.5
+        ],
+        "z": [
+          314.23,
+          320.73
+        ]
+      },
+      "step": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Left_YRail_Spacer_Rear.step",
+      "stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts\\VT_Left_YRail_Spacer_Rear.stl",
+      "print_pose_stl": "outputs\\AD5M_VoronTrident_Gantry_R1\\parts_print_pose\\VT_Left_YRail_Spacer_Rear_PrintPose.stl"
+    },
+    {
+      "name": "VT_A_Stepper_Lower",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 37722.03,
+      "bbox": {
+        "x": [
+          100.0,
+          173.5
+        ],
+        "y": [
+          127.3,
+          174.0
+        ],
+        "z": [
+          342.74,
+          358.73
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_A_Stepper_Lower.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_A_Stepper_Lower_PrintPose.stl"
+    },
+    {
+      "name": "VT_A_Stepper_Upper",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 83608.8,
+      "bbox": {
+        "x": [
+          100.0,
+          173.5
+        ],
+        "y": [
+          127.3,
+          174.0
+        ],
+        "z": [
+          358.73,
+          405.4
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_A_Stepper_Upper.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_A_Stepper_Upper_PrintPose.stl"
+    },
+    {
+      "name": "VT_B_Stepper_Lower",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 38252.35,
+      "bbox": {
+        "x": [
+          -173.5,
+          -100.0
+        ],
+        "y": [
+          127.3,
+          174.0
+        ],
+        "z": [
+          342.74,
+          358.73
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_B_Stepper_Lower.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_B_Stepper_Lower_PrintPose.stl"
+    },
+    {
+      "name": "VT_B_Stepper_Upper",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 83083.29,
+      "bbox": {
+        "x": [
+          -173.5,
+          -100.0
+        ],
+        "y": [
+          127.3,
+          174.0
+        ],
+        "z": [
+          358.74,
+          405.4
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_B_Stepper_Upper.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_B_Stepper_Upper_PrintPose.stl"
+    },
+    {
+      "name": "VT_Cover_Bearing_R",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 7541.67,
+      "bbox": {
+        "x": [
+          112.9,
+          156.1
+        ],
+        "y": [
+          127.4,
+          169.6
+        ],
+        "z": [
+          374.74,
+          382.74
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Cover_Bearing_R.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Cover_Bearing_R_PrintPose.stl"
+    },
+    {
+      "name": "VT_Cover_Bearing_L",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 7541.67,
+      "bbox": {
+        "x": [
+          -156.1,
+          -112.9
+        ],
+        "y": [
+          127.4,
+          169.6
+        ],
+        "z": [
+          374.74,
+          382.74
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Cover_Bearing_L.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Cover_Bearing_L_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_R_Housing",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32746.39,
+      "bbox": {
+        "x": [
+          155.5,
+          179.94
+        ],
+        "y": [
+          -167.25,
+          -125.25
+        ],
+        "z": [
+          330.48,
+          386.98
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_R_Housing.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_R_Housing_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_R_Front",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6504.22,
+      "bbox": {
+        "x": [
+          156.5,
+          172.5
+        ],
+        "y": [
+          -175.25,
+          -166.65
+        ],
+        "z": [
+          330.48,
+          386.98
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_R_Front.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_R_Front_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_R_Carrier_A",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 4446.08,
+      "bbox": {
+        "x": [
+          155.9,
+          172.5
+        ],
+        "y": [
+          -148.65,
+          -132.25
+        ],
+        "z": [
+          344.6,
+          382.86
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_R_Carrier_A.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_R_Carrier_A_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_R_Carrier_B",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 5503.86,
+      "bbox": {
+        "x": [
+          155.9,
+          172.5
+        ],
+        "y": [
+          -161.65,
+          -145.25
+        ],
+        "z": [
+          344.6,
+          382.86
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_R_Carrier_B.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_R_Carrier_B_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_L_Housing",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32734.01,
+      "bbox": {
+        "x": [
+          -179.94,
+          -155.5
+        ],
+        "y": [
+          -167.25,
+          -125.25
+        ],
+        "z": [
+          330.48,
+          386.98
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_L_Housing.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_L_Housing_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_L_Front",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6504.22,
+      "bbox": {
+        "x": [
+          -172.5,
+          -156.5
+        ],
+        "y": [
+          -175.25,
+          -166.65
+        ],
+        "z": [
+          330.48,
+          386.98
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_L_Front.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_L_Front_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_L_Carrier_A",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 4446.08,
+      "bbox": {
+        "x": [
+          -172.5,
+          -155.9
+        ],
+        "y": [
+          -148.65,
+          -132.25
+        ],
+        "z": [
+          334.6,
+          372.86
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_L_Carrier_A.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_L_Carrier_A_PrintPose.stl"
+    },
+    {
+      "name": "VT_Front_Idler_L_Carrier_B",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 5503.87,
+      "bbox": {
+        "x": [
+          -172.5,
+          -155.9
+        ],
+        "y": [
+          -161.65,
+          -145.25
+        ],
+        "z": [
+          334.6,
+          372.86
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_Front_Idler_L_Carrier_B.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_Front_Idler_L_Carrier_B_PrintPose.stl"
+    },
+    {
+      "name": "VT_X_Carriage_Left",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 20130.23,
+      "bbox": {
+        "x": [
+          -21.6,
+          -0.0
+        ],
+        "y": [
+          -23.62,
+          8.78
+        ],
+        "z": [
+          317.73,
+          386.48
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_X_Carriage_Left.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_X_Carriage_Left_PrintPose.stl"
+    },
+    {
+      "name": "VT_X_Carriage_Right",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 20214.07,
+      "bbox": {
+        "x": [
+          -0.0,
+          21.6
+        ],
+        "y": [
+          -23.62,
+          8.78
+        ],
+        "z": [
+          317.73,
+          386.48
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_X_Carriage_Right.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_X_Carriage_Right_PrintPose.stl"
+    },
+    {
+      "name": "VT_X_Carriage_Probe_Bracket",
+      "source": "Official Trident STL",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 444.46,
+      "bbox": {
+        "x": [
+          -9.35,
+          9.35
+        ],
+        "y": [
+          1.1,
+          5.1
+        ],
+        "z": [
+          329.55,
+          337.75
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_X_Carriage_Probe_Bracket.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_X_Carriage_Probe_Bracket_PrintPose.stl"
+    },
+    {
+      "name": "VT_XY_Joint_R_Lower",
+      "source": "Remixed Trident STL (Blender MANIFOLD)",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 28671.64,
+      "bbox": {
+        "x": [
+          120.0,
+          178.5
+        ],
+        "y": [
+          -22.84,
+          18.5
+        ],
+        "z": [
+          333.73,
+          358.73
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_XY_Joint_R_Lower.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_XY_Joint_R_Lower_PrintPose.stl"
+    },
+    {
+      "name": "VT_XY_Joint_R_Upper",
+      "source": "Remixed Trident STL (Blender MANIFOLD)",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 23980.94,
+      "bbox": {
+        "x": [
+          104.0,
+          172.9
+        ],
+        "y": [
+          -22.84,
+          18.5
+        ],
+        "z": [
+          352.7,
+          374.73
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_XY_Joint_R_Upper.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_XY_Joint_R_Upper_PrintPose.stl"
+    },
+    {
+      "name": "VT_XY_Joint_L_Lower",
+      "source": "Remixed Trident STL (Blender MANIFOLD)",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 27526.2,
+      "bbox": {
+        "x": [
+          -178.5,
+          -123.95
+        ],
+        "y": [
+          -22.84,
+          18.5
+        ],
+        "z": [
+          333.73,
+          358.73
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_XY_Joint_L_Lower.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_XY_Joint_L_Lower_PrintPose.stl"
+    },
+    {
+      "name": "VT_XY_Joint_L_Upper",
+      "source": "Remixed Trident STL (Blender MANIFOLD)",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 24686.93,
+      "bbox": {
+        "x": [
+          -172.9,
+          -104.0
+        ],
+        "y": [
+          -22.84,
+          18.5
+        ],
+        "z": [
+          352.7,
+          374.73
+        ]
+      },
+      "step": null,
+      "stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts/VT_XY_Joint_L_Upper.stl",
+      "print_pose_stl": "outputs/AD5M_VoronTrident_Gantry_R1/parts_print_pose/VT_XY_Joint_L_Upper_PrintPose.stl"
+    }
+  ],
+  "travel_envelope_mm": {
+    "x_range": [
+      -94.0,
+      94.0
+    ],
+    "y_range": [
+      -72.0,
+      101.0
+    ],
+    "x_span": 188.0,
+    "y_span": 173.0
+  },
+  "toolhead_z_test": {
+    "toolhead_nozzle_z_mm": 307.74,
+    "max_stock_bed_z_mm": 310.25,
+    "nozzle_below_max_bed_mm": 2.51,
+    "nozzle_reach_xy_mm": {
+      "x": [
+        -94.0,
+        94.0
+      ],
+      "y": [
+        -107.9,
+        65.1
+      ]
+    },
+    "bare_carriage_travel_mm": {
+      "x": 220.0,
+      "y": 202.0
+    },
+    "note": "Excludes removable stock AD5M drag-chain links (enc_s_54..73, Z=413-436mm); all rigid AD5M frame, enclosure walls, and top acrylic lid (Z_inner=484.4mm) verified clear"
+  },
+  "belt_kinematics": {
+    "nominal": {
+      "belt_a_mm": 1296.7925,
+      "belt_b_mm": 1296.7925
+    },
+    "max_delta_a_mm": 0.0,
+    "max_delta_b_mm": 0.0,
+    "poses": {
+      "FrontLeft": {
+        "x": -94.0,
+        "y": -72.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "FrontMidX": {
+        "x": 0.0,
+        "y": -72.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "FrontRight": {
+        "x": 94.0,
+        "y": -72.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "MidYLeft": {
+        "x": -94.0,
+        "y": 15.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "MidYMidX": {
+        "x": 0.0,
+        "y": 15.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "MidYRight": {
+        "x": 94.0,
+        "y": 15.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "RearLeft": {
+        "x": -94.0,
+        "y": 101.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "RearMidX": {
+        "x": 0.0,
+        "y": 101.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      },
+      "RearRight": {
+        "x": 94.0,
+        "y": 101.0,
+        "len_a_mm": 1296.7925,
+        "len_b_mm": 1296.7925,
+        "delta_a": 0.0,
+        "delta_b": 0.0
+      }
+    }
+  },
+  "interferences_mm3": {
+    "VT_Right_YRail_Spacer_Front_vs_frame": 0.0,
+    "VT_Right_YRail_Spacer_Front_vs_enc": 0.0,
+    "VT_Right_YRail_Spacer_Front_vs_rails_motors": 0.0,
+    "VT_Right_YRail_Spacer_Mid_vs_frame": 0.0,
+    "VT_Right_YRail_Spacer_Mid_vs_enc": 0.0,
+    "VT_Right_YRail_Spacer_Mid_vs_rails_motors": 0.0,
+    "VT_Right_YRail_Spacer_Rear_vs_frame": 0.0,
+    "VT_Right_YRail_Spacer_Rear_vs_enc": 0.0,
+    "VT_Right_YRail_Spacer_Rear_vs_rails_motors": 0.0,
+    "VT_Left_YRail_Spacer_Front_vs_frame": 0.0,
+    "VT_Left_YRail_Spacer_Front_vs_enc": 0.0,
+    "VT_Left_YRail_Spacer_Front_vs_rails_motors": 0.0,
+    "VT_Left_YRail_Spacer_Mid_vs_frame": 0.0,
+    "VT_Left_YRail_Spacer_Mid_vs_enc": 0.0,
+    "VT_Left_YRail_Spacer_Mid_vs_rails_motors": 0.0,
+    "VT_Left_YRail_Spacer_Rear_vs_frame": 0.0,
+    "VT_Left_YRail_Spacer_Rear_vs_enc": 0.0,
+    "VT_Left_YRail_Spacer_Rear_vs_rails_motors": 0.0,
+    "Right_Spacer_Front_vs_Mid": 0.0,
+    "Right_Spacer_Mid_vs_Rear": 0.0,
+    "Right_Spacer_Front_vs_Rear": 0.0,
+    "Left_Spacer_Front_vs_Mid": 0.0,
+    "Left_Spacer_Mid_vs_Rear": 0.0,
+    "Left_Spacer_Front_vs_Rear": 0.0,
+    "Motor_R_vs_Y_Rail_R": 0.0,
+    "Motor_L_vs_Y_Rail_L": 0.0,
+    "MGN12_X_Rail_vs_frame": 0.0,
+    "MGN12_X_Rail_vs_enc": 0.0,
+    "X_Rail_vs_X_Block": 0.0,
+    "VT_A_Stepper_Lower_vs_frame": 0.0,
+    "VT_A_Stepper_Lower_vs_enc": 0.0,
+    "VT_A_Stepper_Lower_vs_rails_motors": 0.0,
+    "VT_A_Stepper_Upper_vs_frame": 0.0,
+    "VT_A_Stepper_Upper_vs_enc": 0.0,
+    "VT_A_Stepper_Upper_vs_rails_motors": 0.0,
+    "VT_B_Stepper_Lower_vs_frame": 0.0,
+    "VT_B_Stepper_Lower_vs_enc": 0.0,
+    "VT_B_Stepper_Lower_vs_rails_motors": 0.0,
+    "VT_B_Stepper_Upper_vs_frame": 0.0,
+    "VT_B_Stepper_Upper_vs_enc": 0.0,
+    "VT_B_Stepper_Upper_vs_rails_motors": 0.0,
+    "VT_Cover_Bearing_R_vs_frame": 0.0,
+    "VT_Cover_Bearing_R_vs_enc": 0.0,
+    "VT_Cover_Bearing_R_vs_rails_motors": 0.0,
+    "VT_Cover_Bearing_L_vs_frame": 0.0,
+    "VT_Cover_Bearing_L_vs_enc": 0.0,
+    "VT_Cover_Bearing_L_vs_rails_motors": 0.0,
+    "VT_Front_Idler_R_Housing_vs_frame": 0.0,
+    "VT_Front_Idler_R_Housing_vs_enc": 0.0,
+    "VT_Front_Idler_R_Housing_vs_rails_motors": 0.0,
+    "VT_Front_Idler_R_Front_vs_frame": 0.0,
+    "VT_Front_Idler_R_Front_vs_enc": 0.0,
+    "VT_Front_Idler_R_Front_vs_rails_motors": 0.0,
+    "VT_Front_Idler_R_Carrier_A_vs_frame": 0.0,
+    "VT_Front_Idler_R_Carrier_A_vs_enc": 0.0,
+    "VT_Front_Idler_R_Carrier_A_vs_rails_motors": 0.0,
+    "VT_Front_Idler_R_Carrier_B_vs_frame": 0.0,
+    "VT_Front_Idler_R_Carrier_B_vs_enc": 0.0,
+    "VT_Front_Idler_R_Carrier_B_vs_rails_motors": 0.0,
+    "VT_Front_Idler_L_Housing_vs_frame": 0.0,
+    "VT_Front_Idler_L_Housing_vs_enc": 0.0,
+    "VT_Front_Idler_L_Housing_vs_rails_motors": 0.0,
+    "VT_Front_Idler_L_Front_vs_frame": 0.0,
+    "VT_Front_Idler_L_Front_vs_enc": 0.0,
+    "VT_Front_Idler_L_Front_vs_rails_motors": 0.0,
+    "VT_Front_Idler_L_Carrier_A_vs_frame": 0.0,
+    "VT_Front_Idler_L_Carrier_A_vs_enc": 0.0,
+    "VT_Front_Idler_L_Carrier_A_vs_rails_motors": 0.0,
+    "VT_Front_Idler_L_Carrier_B_vs_frame": 0.0,
+    "VT_Front_Idler_L_Carrier_B_vs_enc": 0.0,
+    "VT_Front_Idler_L_Carrier_B_vs_rails_motors": 0.0,
+    "A_Drive_Lower_vs_Upper": 0.0,
+    "B_Drive_Lower_vs_Upper": 0.0,
+    "A_Drive_Upper_vs_Cover_R": 212.5023,
+    "B_Drive_Upper_vs_Cover_L": 212.5576,
+    "XY_R_Lower_vs_Upper": 0.0,
+    "XY_L_Lower_vs_Upper": 0.0,
+    "XY_Joints_vs_y_blocks": 0.0,
+    "XY_Joints_vs_x_rail": 0.0,
+    "X_Carriage_vs_x_rail_blk": 0.0,
+    "X_Carriage_vs_xy_joints": 0.0,
+    "Belt_A_vs_all_parts_frame": 0.0,
+    "Belt_B_vs_all_parts_frame": 0.0,
+    "Static_Rings_vs_printed": 0.0,
+    "Moving_Rings_vs_xy_joints": 0.0,
+    "sim_FrontLeft_vs_static": 0.0,
+    "sim_FrontMidX_vs_static": 0.0,
+    "sim_FrontRight_vs_static": 0.0,
+    "sim_MidYLeft_vs_static": 0.0,
+    "sim_MidYMidX_vs_static": 0.0,
+    "sim_MidYRight_vs_static": 0.0,
+    "sim_RearLeft_vs_static": 0.0,
+    "sim_RearMidX_vs_static": 0.0,
+    "sim_RearRight_vs_static": 0.0
+  },
+  "max_interference_mm3": 212.5576,
+  "all_clear": false
+}

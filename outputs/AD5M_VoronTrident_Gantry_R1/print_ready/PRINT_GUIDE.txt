@@ -1,0 +1,35 @@
+AD5M Voron Trident Gantry R1 - Print-Ready STL Guide (+6.5mm Raised Build)
+==========================================================================
+All 27 STLs are pre-oriented flat on the print bed (Z=0), single-body, watertight,
+and fit within <= 195mm bed bounds (voron standard ABS/ASA recommended).
+
+Folders:
+  01_Y_Rail_Spacers (6 parts)
+    - Left: 6.50mm tall (3 pieces: Front, Mid, Rear, 1.0mm gaps)
+    - Right: 16.50mm tall (3 pieces: Front, Mid, Rear, 1.0mm gaps)
+    - Drill frame + spacer at holes k = 2, 4, 7, 9 (Y = -89, -39, +36, +86 mm):
+        Left M3 x 16mm, Right M3 x 25mm (through-bolt + nut under steel flange)
+    - Remaining 8 holes (k = 0, 1, 3, 5, 6, 8, 10, 11): underside M3 hex-nut pockets
+        Left M3 x 10mm, Right M3 x 16mm (6.5mm pocket) or M3 x 20mm (bottom-flush)
+    - Front blocks include underside relief pockets clearing the 2 front Z-leadscrew screw heads.
+
+  02_Front_Idlers (8 parts)
+    - R + L Housings, Front plates, and Carriers A/B
+    - Frame mounting per side (3x M4 + captive DIN 934 M4 hex nuts):
+        Upper rear slot: M4 x 8mm
+        Front window bolt: M4 x 8mm (R Z=369.10, L Z=348.36)
+        Solid arch bolt: M4 x 20mm (R Z=337.36, L Z=380.10)
+
+  03_Rear_Motor_Mounts (4 parts)
+    - VT_A/B Stepper Lower & Upper (top-deck riser with 4x captive M4 hex-nut slots per side)
+    - Frame mounting: 4x M4 x 20mm per side from top steel flange
+    - Note: Verify rear plastic divider clearance during dry-fit before final assembly.
+
+  04_XY_Joints (4 parts)
+    - R + L Lower and Upper (MGN12H Y-pad + bare 300mm MGN12 X-rail clamp)
+
+  05_X_Carriage (3 parts)
+    - Stock Trident StealthBurner Left/Right X-Carriage + Probe Bracket
+
+  06_Bearing_Covers_Stock_Deferred (2 parts)
+    - Stock unmodified bearing covers (left deferred; ~212.5 mm3 overlap against motor riser)
