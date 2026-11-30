@@ -1,5 +1,5 @@
 {
-  "version": 1795554442.5971246,
+  "version": 1795652021.2380757,
   "report": {
     "params": {
       "extruder_hotend_z_shift_mm": -14.65,
@@ -148,7 +148,7 @@
     },
     {
       "id": "Fan_Shroud_Recovered",
-      "label": "Fan Shroud V3.1 (R7 \u2014 -3.65 mm Drop, Flush Y=-26.45, M2)",
+      "label": "Fan Shroud V3.2 (R8 \u2014 Overhang-Fixed Curve, -3.65 mm Drop, Flush Y=-26.45, M2)",
       "stl": "/meshes/Fan_Shroud_Recovered.stl",
       "color": "#26a69a",
       "opacity": 0.95,

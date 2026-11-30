@@ -1,0 +1,274 @@
+{
+  "datums_mm": {
+    "Z_YRAIL_BASE": 320.73,
+    "Z_XY_BOT": 333.73,
+    "Z_BELT_B": 353.73,
+    "Z_BELT_A": 363.73,
+    "Z_X_MID": 358.73,
+    "Y_YC_NOM": 0.0,
+    "Z_BED_MAX": 310.25
+  },
+  "parts": [
+    {
+      "name": "Ref_MGN12_X_Rail",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_MGN12_X_Rail.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -150.0,
+          150.0
+        ],
+        "y": [
+          -2.0,
+          6.0
+        ],
+        "z": [
+          352.73,
+          364.73
+        ]
+      }
+    },
+    {
+      "name": "Ref_MGN12H_X_Block",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_MGN12H_X_Block.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -22.7,
+          22.7
+        ],
+        "y": [
+          -7.0,
+          3.0
+        ],
+        "z": [
+          345.23,
+          372.23
+        ]
+      }
+    },
+    {
+      "name": "Ref_AD5M_Bed",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_AD5M_Bed.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -117.5,
+          117.5
+        ],
+        "y": [
+          -127.5,
+          117.5
+        ],
+        "z": [
+          307.25,
+          310.25
+        ]
+      }
+    },
+    {
+      "name": "Xol_Carriage_MGN12H",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Xol_Carriage_MGN12H.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -22.63,
+          22.63
+        ],
+        "y": [
+          -16.6,
+          5.4
+        ],
+        "z": [
+          319.54,
+          384.62
+        ]
+      }
+    },
+    {
+      "name": "A4T_Cowling",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\A4T_Cowling.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -35.0,
+          35.0
+        ],
+        "y": [
+          -62.6,
+          -8.8
+        ],
+        "z": [
+          311.58,
+          384.61
+        ]
+      }
+    },
+    {
+      "name": "A4T_HE_Duct",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\A4T_HE_Duct.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -14.35,
+          14.35
+        ],
+        "y": [
+          -49.0,
+          -38.6
+        ],
+        "z": [
+          328.8,
+          356.4
+        ]
+      }
+    },
+    {
+      "name": "A4T_Orbiter_Adapter",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\A4T_Orbiter_Adapter.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -26.6,
+          26.6
+        ],
+        "y": [
+          -45.15,
+          -5.94
+        ],
+        "z": [
+          375.6,
+          389.41
+        ]
+      }
+    },
+    {
+      "name": "Ref_Bambu_X1C_Hotend",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_Bambu_X1C_Hotend.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -14.25,
+          10.75
+        ],
+        "y": [
+          -38.59,
+          -22.89
+        ],
+        "z": [
+          309.59,
+          357.09
+        ]
+      }
+    },
+    {
+      "name": "Ref_Orbiter_v25",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_Orbiter_v25.stl",
+      "solids": 59,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -28.8,
+          30.2
+        ],
+        "y": [
+          -44.89,
+          7.61
+        ],
+        "z": [
+          383.6,
+          430.49
+        ]
+      }
+    },
+    {
+      "name": "Ref_BTT_EBB42",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_BTT_EBB42.stl",
+      "solids": 2371,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -110.02,
+          -69.98
+        ],
+        "y": [
+          -33.7,
+          7.7
+        ],
+        "z": [
+          310.25,
+          324.75
+        ]
+      }
+    },
+    {
+      "name": "Ref_BTT_Eddy_Duo",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Ref_BTT_Eddy_Duo.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -7.03,
+          7.03
+        ],
+        "y": [
+          -24.24,
+          -8.05
+        ],
+        "z": [
+          311.59,
+          343.23
+        ]
+      }
+    },
+    {
+      "name": "Xol_Eddie_Module",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Xol_Eddie_Module.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -20.5,
+          20.5
+        ],
+        "y": [
+          -7.85,
+          1.36
+        ],
+        "z": [
+          326.88,
+          336.5
+        ]
+      }
+    },
+    {
+      "name": "Xol_Eddy_Spacer",
+      "stl": "outputs\\AD5M_Trident_Toolhead_R1\\parts\\Xol_Eddy_Spacer.stl",
+      "solids": 1,
+      "valid": true,
+      "bbox": {
+        "x": [
+          -7.8,
+          7.8
+        ],
+        "y": [
+          -11.85,
+          -7.85
+        ],
+        "z": [
+          322.75,
+          339.0
+        ]
+      }
+    }
+  ],
+  "elapsed_s": 0.406
+}

@@ -1,0 +1,57 @@
+{
+  "source_model": "Native parametric FreeCAD BREP/NURBS R8 (V3.2 \u2014 Overhang-Fixed Curve, -3.65 mm drop, flush Y=-26.45, M2 button-head)",
+  "edits": [
+    "Re-swept both C2 B-spline cooling ducts rearward in +Y immediately below plenum root (removed R7 horizontal st0/st1 lock, reduced exterior belly >=60 deg and >=70 deg overhang)",
+    "Preserved lowered NOZZLE_TIP exit aiming (-3.650 mm drop, NOZZLE_TIP Z=-31.88 mm), upper body (Y_REAR=-26.450, Y_FRONT=-44.394), both 5015 M3 posts, and M2x16 button-head seats",
+    "Verified 0.0000 mm^3 interference against R8 chassis, Orbiters/fan/carriage, extended real-hotend zone, and lowered Bare Eddy Duo PCB"
+  ],
+  "brep_solids": 1,
+  "brep_valid": true,
+  "brep_volume_mm3": 13117.25,
+  "bbox": {
+    "x": [
+      -19.5,
+      34.3231
+    ],
+    "y": [
+      -44.3939,
+      -10.9553
+    ],
+    "z": [
+      -29.7849,
+      65.802
+    ]
+  },
+  "nozzle_bed_clearance_mm": 2.095,
+  "volume_mm3": 13115.49,
+  "components": 1,
+  "stl_solid": true,
+  "stl_facets": 85308,
+  "stl_non_manifolds": false,
+  "stl_self_intersections": false,
+  "overhang_metrics": {
+    "all_duct_ge55_mm2": 504.6,
+    "all_duct_ge60_mm2": 293.2,
+    "all_duct_ge70_mm2": 151.6,
+    "ext_belly_ge55_mm2": 385.0,
+    "ext_belly_ge60_mm2": 182.9,
+    "ext_belly_ge65_mm2": 82.7,
+    "ext_belly_ge70_mm2": 49.8,
+    "left_belly_ge70_mm2": 4.9,
+    "right_belly_ge70_mm2": 16.1
+  },
+  "interferences": {
+    "shroud_vs_r8_adapter_mm3": 0.0,
+    "shroud_vs_orbiter_mm3": 0.0,
+    "shroud_vs_x1c_hotend_mm3": 0.0,
+    "shroud_vs_x1c_hotend_long_mm3": 0.0,
+    "shroud_vs_3010_fan_mm3": 0.0,
+    "shroud_vs_gray_carriage_mm3": 0.0,
+    "shroud_vs_eddy_main_pcb_mm3": 0.0,
+    "min_dist_to_hotend_mm": 3.355,
+    "min_dist_to_hotend_long_mm": 2.067,
+    "min_dist_to_orbiter_mm": 2.806,
+    "min_dist_to_eddy_pcb_mm": 10.548
+  },
+  "build_seconds": 19.472
+}

@@ -2603,6 +2603,45 @@ def make_front_idler_tools(tmp_dir: Path) -> Dict[str, Path]:
             .fuse(Part.makeLoft([_w_fi_top_out, _w_fi_top_in], True))
         )
         fi_rear_trim = Part.makeCompound([_fi_rear_skim, _fi_bolt_win, _fi_bolt_solid, _fi_bolt_top])
+
+        # Replace all 10 stock M3 heat-set bores (L+R Front & Carrier_B) with M3 hex nut pockets (AF=5.85, 2.80mm deep)
+        _fi_z_mid = Z_BELT_A if side_tag == "R" else Z_BELT_B
+        _fi_front_zs = (_fi_z_mid - 18.650, _fi_z_mid + 18.650)
+        _fi_carb_zs = (_fi_z_mid - 11.800, _fi_z_mid + 11.800)
+
+        fi_front_plug = Part.makeCompound([
+            cyl_y(X_IDLER, -172.60, -167.25, z, 2.55) for z in _fi_front_zs
+        ])
+        _front_cuts = []
+        for z in _fi_front_zs:
+            _front_cuts.append(
+                clean(
+                    hex_prism_y(X_IDLER, -176.00, -172.45, z, 5.85, rot_deg=30.0)
+                    .fuse(cyl_y(X_IDLER, -173.00, -166.50, z, 1.75))
+                )
+            )
+        fi_front_cut = Part.makeCompound(_front_cuts)
+
+        fi_carb_plug = Part.makeCompound(
+            [cyl_y(X_IDLER, -161.65, -155.30, z, 2.55) for z in _fi_carb_zs]
+            + [cyl_y(X_IDLER, -160.10, -154.65, _fi_z_mid, 2.55)]
+        )
+        _carb_cuts = []
+        for z in _fi_carb_zs:
+            _carb_cuts.append(
+                clean(
+                    hex_prism_y(X_IDLER, -162.50, -158.85, z, 5.85, rot_deg=30.0)
+                    .fuse(cyl_y(X_IDLER, -159.40, -148.00, z, 1.75))
+                )
+            )
+        _carb_cuts.append(
+            clean(
+                hex_prism_y(X_IDLER, -157.45, -153.80, _fi_z_mid, 5.85, rot_deg=30.0)
+                .fuse(cyl_y(X_IDLER, -162.50, -157.00, _fi_z_mid, 1.75))
+            )
+        )
+        fi_carb_cut = Part.makeCompound(_carb_cuts)
+
         _export_side_tools(
             tmp_dir,
             side_tag,
@@ -2611,6 +2650,10 @@ def make_front_idler_tools(tmp_dir: Path) -> Dict[str, Path]:
                 ("fiflangecut", fi_flange_cut, True),
                 ("fisidefill", fi_side_fill, True),
                 ("fireartrim", fi_rear_trim, True),
+                ("fifrontplug", fi_front_plug, True),
+                ("fifrontcut", fi_front_cut, True),
+                ("ficarbplug", fi_carb_plug, True),
+                ("ficarbcut", fi_carb_cut, True),
             ],
             tools,
         )
@@ -2876,13 +2919,13 @@ def main() -> None:
         if "front_idlers" in groups:
             straight_parts.extend([
                 {"name": "VT_Front_Idler_R_Housing",   "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_A_Housing.stl"),   "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_r, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0], "ops": [("DIFFERENCE", str(tools["R_fiflangecut"])), ("UNION", str(tools["R_fisidefill"])), ("DIFFERENCE", str(tools["R_fireartrim"]))]},
-                {"name": "VT_Front_Idler_R_Front",     "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_A_Front.stl"),     "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_r, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0]},
+                {"name": "VT_Front_Idler_R_Front",     "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_A_Front.stl"),     "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_r, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0], "ops": [("UNION", str(tools["R_fifrontplug"])), ("DIFFERENCE", str(tools["R_fifrontcut"]))]},
                 {"name": "VT_Front_Idler_R_Carrier_A", "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_A_Carrier_A.stl"), "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_r, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0]},
-                {"name": "VT_Front_Idler_R_Carrier_B", "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_A_Carrier_B.stl"), "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_r, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0]},
+                {"name": "VT_Front_Idler_R_Carrier_B", "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_A_Carrier_B.stl"), "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_r, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0], "ops": [("UNION", str(tools["R_ficarbplug"])), ("DIFFERENCE", str(tools["R_ficarbcut"]))]},
                 {"name": "VT_Front_Idler_L_Housing",   "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_B_Housing.stl"),   "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_l, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0], "ops": [("DIFFERENCE", str(tools["L_fiflangecut"])), ("UNION", str(tools["L_fisidefill"])), ("DIFFERENCE", str(tools["L_fireartrim"]))]},
-                {"name": "VT_Front_Idler_L_Front",     "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_B_Front.stl"),     "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_l, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0]},
+                {"name": "VT_Front_Idler_L_Front",     "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_B_Front.stl"),     "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_l, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0], "ops": [("UNION", str(tools["L_fifrontplug"])), ("DIFFERENCE", str(tools["L_fifrontcut"]))]},
                 {"name": "VT_Front_Idler_L_Carrier_A", "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_B_Carrier_A.stl"), "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_l, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0]},
-                {"name": "VT_Front_Idler_L_Carrier_B", "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_B_Carrier_B.stl"), "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_l, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0]},
+                {"name": "VT_Front_Idler_L_Carrier_B", "abs_path": str(STOCK_MESH_DIR / "Stock_Front_Idler_B_Carrier_B.stl"), "rx": 0, "ry": 0, "rz": 0, "mx": True, "t": [dx_fi_l, dy_fi, DZ_STOCK], "pp_rot": [90, 0, 0], "ops": [("UNION", str(tools["L_ficarbplug"])), ("DIFFERENCE", str(tools["L_ficarbcut"]))]},
             ])
         if "carriage" in groups:
             straight_parts.extend([

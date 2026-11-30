@@ -1,0 +1,122 @@
+{
+  "version": 1795929861.9922428,
+  "parts": [
+    {
+      "id": "Ref_MGN12_X_Rail",
+      "label": "300mm Bare MGN12 X-Rail",
+      "stl": "/meshes/Ref_MGN12_X_Rail.stl",
+      "color": "#cfd6df",
+      "opacity": 0.95,
+      "uses_dz": false,
+      "movable": false
+    },
+    {
+      "id": "Ref_MGN12H_X_Block",
+      "label": "MGN12H X-Carriage Block (20x20 M3)",
+      "stl": "/meshes/Ref_MGN12H_X_Block.stl",
+      "color": "#94a3b8",
+      "opacity": 0.95,
+      "uses_dz": false,
+      "movable": false
+    },
+    {
+      "id": "Ref_AD5M_Bed",
+      "label": "AD5M Build Plate (Max Z=310.25mm, 220x220)",
+      "stl": "/meshes/Ref_AD5M_Bed.stl",
+      "color": "#334155",
+      "opacity": 0.45,
+      "uses_dz": false,
+      "movable": false
+    },
+    {
+      "id": "Xol_Carriage_MGN12H",
+      "label": "XOL MGN12H Carriage",
+      "stl": "/meshes/Xol_Carriage_MGN12H.stl",
+      "color": "#f59e0b",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "Xol_Eddie_Module",
+      "label": "XOL Eddy Probe Module",
+      "stl": "/meshes/Xol_Eddie_Module.stl",
+      "color": "#14b8a6",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "Xol_Eddy_Spacer",
+      "label": "XOL Eddy 4mm PCB Spacer",
+      "stl": "/meshes/Xol_Eddy_Spacer.stl",
+      "color": "#06b6d4",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "A4T_Cowling",
+      "label": "A4T Cowling (Bambu + Orbiter, XOL)",
+      "stl": "/meshes/A4T_Cowling.stl",
+      "color": "#38bdf8",
+      "opacity": 0.8,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "A4T_HE_Duct",
+      "label": "A4T Hotend Fan Duct (Bambu)",
+      "stl": "/meshes/A4T_HE_Duct.stl",
+      "color": "#facc15",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "A4T_Orbiter_Adapter",
+      "label": "A4T Orbiter Extruder Adapter (XOL)",
+      "stl": "/meshes/A4T_Orbiter_Adapter.stl",
+      "color": "#22c55e",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "Ref_Bambu_X1C_Hotend",
+      "label": "Bambu X1C Hotend",
+      "stl": "/meshes/Ref_Bambu_X1C_Hotend.stl",
+      "color": "#ef4444",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "Ref_Orbiter_v25",
+      "label": "Orbiter v2.5 Extruder",
+      "stl": "/meshes/Ref_Orbiter_v25.stl",
+      "color": "#fb923c",
+      "opacity": 1.0,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "Ref_BTT_EBB42",
+      "label": "BTT EBB42 Toolhead Board",
+      "stl": "/meshes/Ref_BTT_EBB42.stl",
+      "color": "#a855f7",
+      "opacity": 0.95,
+      "uses_dz": false,
+      "movable": true
+    },
+    {
+      "id": "Ref_BTT_Eddy_Duo",
+      "label": "BTT Eddy Duo Probe",
+      "stl": "/meshes/Ref_BTT_Eddy_Duo.stl",
+      "color": "#ec4899",
+      "opacity": 0.95,
+      "uses_dz": false,
+      "movable": true
+    }
+  ]
+}
