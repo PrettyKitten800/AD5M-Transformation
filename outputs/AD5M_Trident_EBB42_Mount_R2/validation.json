@@ -1,0 +1,63 @@
+{
+  "part": "AD5M_Trident_EBB42_Mount_R2",
+  "generated_at": "2026-12-03T18:50:43",
+  "parameters_mm": {
+    "tilt_deg": 12.0,
+    "target_orbiter_gap_mm": 0.5,
+    "measured_orbiter_gap_mm": 0.5,
+    "cowling_nose_margin_mm": 0.786,
+    "standoff_od_mm": 5.66,
+    "standoff_height_mm": 3.55,
+    "heatset_bore_stepped_mm": "4.15 (front 2.50) -> 4.00 (rear to 6.30)",
+    "hole_centers_local_mm": [
+      [
+        -9.168,
+        -60.383,
+        -23.148
+      ],
+      [
+        21.832,
+        -60.383,
+        -23.148
+      ]
+    ],
+    "heatset_min_wall_bed_side_mm": 1.819,
+    "heatset_min_wall_top_side_mm": 1.286
+  },
+  "cad_validation": {
+    "is_valid": true,
+    "solids": 1,
+    "volume_mm3": 11754.27,
+    "flat_bed_contact_mm2": 1383.8
+  },
+  "stl_validation": {
+    "file": "AD5M_Trident_EBB42_Mount_PrintPose_R2.stl",
+    "is_solid_watertight": true,
+    "facets": 13426,
+    "volume_mm3": 11756.47,
+    "volume_delta_pct": 0.0187,
+    "bbox_mm": {
+      "x": [
+        0.0,
+        46.0
+      ],
+      "y": [
+        0.0,
+        40.068
+      ],
+      "z": [
+        0.0,
+        13.814
+      ]
+    }
+  },
+  "collisions_mm3": {
+    "r2_vs_ebb42": 0.0,
+    "r2_vs_cowling": 0.0005,
+    "r2_vs_carriage": 0.0,
+    "r2_vs_orbiter_base": 0.1629,
+    "ebb42_vs_orbiter": 0.0,
+    "ebb42_vs_cowling": 0.0
+  },
+  "elapsed_s": 31.19
+}
