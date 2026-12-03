@@ -1,0 +1,52 @@
+{
+  "part": "Xol_Eddy_Mount_InvertedT_R3",
+  "unified_suite": "AD5M_Trident_Eddy_Suite_R3",
+  "changes_from_Toolhead_R1": [
+    "Extended inverted-T stem top +2.00 mm (Z = 336.50 -> 338.50 mm)",
+    "Extended twin M3 bolt slots +2.00 mm upward (Z = [330.88, 335.78], -2.00 / +2.90 mm around nominal Z=332.88)",
+    "Deepened rear M3 square-nut channels by 0.40 mm (Y_seat = -1.29 -> -1.69 mm, 3.05 mm total depth) and extended to Z = 338.60 mm",
+    "Added 45-degree support-free inward dovetail retaining lips (Y = +0.36..+1.36, 5.60 -> 3.60 mm opening) with r=0.28 mm filleted lip crests"
+  ],
+  "print_orientation": "Flat on front mating face (Y=-7.85 -> Z_print=0, rear dovetail channels facing UP, support-free)",
+  "cad_valid": true,
+  "cad_solids": 1,
+  "cad_volume_mm3": 2433.184,
+  "stl_print_pose": "Xol_Eddy_Mount_InvertedT_PrintPose_R3.stl",
+  "stl_is_solid": true,
+  "stl_has_non_manifolds": false,
+  "stl_facets": 85636,
+  "print_bed_contact_area_mm2": 260.24,
+  "assembly_bbox_mm": {
+    "x": [
+      -20.5,
+      20.5
+    ],
+    "y": [
+      -7.85,
+      1.36
+    ],
+    "z": [
+      326.876,
+      338.5
+    ]
+  },
+  "print_pose_bbox_mm": {
+    "x": [
+      0.0,
+      41.0
+    ],
+    "y": [
+      0.0,
+      11.624
+    ],
+    "z": [
+      0.0,
+      9.21
+    ]
+  },
+  "collisions_mm3": {
+    "Xol_Carriage_MGN12H": 0.0,
+    "Ref_MGN12H_X_Block": 0.0,
+    "Ref_MGN12_X_Rail": 0.0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "part": "Xol_Eddy_Spacer_4mm_R3",
+  "unified_suite": "AD5M_Trident_Eddy_Suite_R3",
+  "changes_from_Toolhead_R1": [
+    "Opened 6.00 mm wide (X=[-3.00,+3.00]) PCB-side switch channel (3.40 mm deep, Y=-11.85..-8.45) completely top-to-bottom through old lower gussets",
+    "Swept 0.60 mm (3 layers @ 0.20 mm) continuous rear connecting web on Y=[-8.45,-7.85] with exact G1-tangent R=4.00 mm concave curves from ear bottom (Z=329.48) to slim circular \u00d82.40 mm bottom post (0, 324.70)",
+    "Finished all edges: r=0.45 mm vertical corners, 0.25 mm rear bed perimeter chamfer, r=0.30 mm front PCB perimeter fillets, 0.25 mm bed-side M3 hole chamfers, and r=0.25 mm top PCB-side M3 hole fillets",
+    "Preserved exact Y=-7.85 rear plane (4.00 mm total spacer thickness) and M3 bores"
+  ],
+  "print_orientation": "Flat on rear mating face (Y=-7.85 -> Z_print=0, 0.60 mm connecting web on first 3 layers, support-free)",
+  "cad_valid": true,
+  "cad_solids": 1,
+  "cad_volume_mm3": 278.379,
+  "stl_print_pose": "Xol_Eddy_Spacer_4mm_PrintPose_R3.stl",
+  "stl_is_solid": true,
+  "stl_has_non_manifolds": false,
+  "stl_facets": 45458,
+  "print_bed_contact_area_mm2": 91.7,
+  "assembly_bbox_mm": {
+    "x": [
+      -7.8,
+      7.8
+    ],
+    "y": [
+      -11.85,
+      -7.85
+    ],
+    "z": [
+      323.401,
+      339.0
+    ]
+  },
+  "print_pose_bbox_mm": {
+    "x": [
+      0.0,
+      15.6
+    ],
+    "y": [
+      0.099,
+      15.599
+    ],
+    "z": [
+      -0.0,
+      4.0
+    ]
+  },
+  "Xol_Eddy_Mount_R3_overlap_mm3": 0.0,
+  "rear_smd_penetrations": []
+}

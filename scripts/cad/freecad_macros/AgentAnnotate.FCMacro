@@ -1,0 +1,1029 @@
+# -*- coding: utf-8 -*-
+"""AgentAnnotate.FCMacro — Native FreeCAD 3D Click-to-Pin Annotation Dock.
+
+Drop numbered 3D callout pins directly on BREP faces, edges, or vertices inside
+FreeCAD (1.1 / 26.3+), record exact millimeter coordinates, surface normals,
+feature radii/lengths, and notes, and export a JSON + annotated viewport PNG
+ready to hand directly to an AI CAD agent.
+
+Usage:
+    1. Run this macro (Macro -> Macros -> AgentAnnotate.FCMacro, or pin to toolbar).
+    2. Toggle "Pin Mode: ON" and click directly on any 3D part face/edge/vertex.
+    3. Type a note for each pin (and an optional General Note).
+    4. Click "Save for Agent" -> saves <doc>_annotations.json + <doc>_annotated.png
+       and copies the path straight to your clipboard for Ctrl+V in chat.
+"""
+
+from __future__ import annotations
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore, QtGui, QtWidgets
+
+import json
+import math
+import os
+import pathlib
+from datetime import datetime
+
+GROUP_NAME = "Agent_Annotations"
+DOCK_OBJ_NAME = "AgentAnnotateDockWidget"
+
+# High-contrast color palette (RGB 0..1 floats + hex + legible text RGB)
+PIN_PALETTE = [
+    ((0.94, 0.27, 0.27), "#ef4444", (1.0, 1.0, 1.0)),  # Red
+    ((0.98, 0.57, 0.16), "#f97316", (0.05, 0.05, 0.05)),  # Orange
+    ((0.92, 0.78, 0.12), "#eab308", (0.05, 0.05, 0.05)),  # Yellow
+    ((0.13, 0.77, 0.37), "#22c55e", (0.05, 0.05, 0.05)),  # Green
+    ((0.08, 0.72, 0.84), "#06b6d4", (0.05, 0.05, 0.05)),  # Cyan
+    ((0.85, 0.27, 0.94), "#d946ef", (1.0, 1.0, 1.0)),  # Magenta
+]
+
+
+def _round_vec(v, ndigits: int = 3) -> list[float]:
+    return [round(float(v[0]), ndigits), round(float(v[1]), ndigits), round(float(v[2]), ndigits)]
+
+
+def _doc_output_stem(doc) -> tuple[pathlib.Path, str]:
+    """Return (output_directory, file_stem) for saving sidecar JSON/PNG files."""
+    if doc is not None and getattr(doc, "FileName", ""):
+        p = pathlib.Path(doc.FileName)
+        if p.parent.exists():
+            return p.parent, p.stem
+    desktop = pathlib.Path.home() / "Desktop"
+    out_dir = desktop if desktop.exists() else pathlib.Path.home()
+    stem = doc.Name if doc is not None else "FreeCAD_Model"
+    return out_dir, stem
+
+
+def _is_annotation_object(obj_name: str) -> bool:
+    return obj_name == GROUP_NAME or obj_name.startswith("AgentPin_")
+
+
+def _compute_pin_scale(doc) -> tuple[float, float]:
+    """Compute sensible (sphere_radius_mm, label_offset_mm) from active document bounds."""
+    if doc is None:
+        return 0.9, 6.0
+    bb = App.BoundBox()
+    for obj in doc.Objects:
+        if _is_annotation_object(obj.Name):
+            continue
+        if not getattr(obj, "Visibility", True):
+            continue
+        sh = getattr(obj, "Shape", None)
+        if sh is not None and not sh.isNull():
+            try:
+                bb.add(sh.BoundBox)
+            except Exception:
+                pass
+    diag = bb.DiagonalLength if bb.isValid() else 60.0
+    sphere_r = max(0.55, min(2.0, diag * 0.010))
+    label_off = 10.0
+    return round(sphere_r, 3), label_off
+
+
+def _inspect_picked_geometry(doc, obj_name: str, sub_name: str, pnt) -> dict:
+    """Extract exact 3D point, outward normal, and BREP geometry metadata from a selection."""
+    obj = doc.getObject(obj_name) if doc is not None else None
+    part_label = getattr(obj, "Label", obj_name) if obj is not None else obj_name
+
+    pt_vec = None
+    if pnt is not None:
+        try:
+            vx, vy, vz = float(pnt[0]), float(pnt[1]), float(pnt[2])
+            if abs(vx) + abs(vy) + abs(vz) > 1e-9:
+                pt_vec = App.Vector(vx, vy, vz)
+        except Exception:
+            pt_vec = None
+
+    normal_vec = None
+    geom_info: dict = {}
+
+    sh = getattr(obj, "Shape", None) if obj is not None else None
+    sub_el = None
+    if sh is not None and not sh.isNull() and sub_name:
+        try:
+            sub_el = sh.getElement(sub_name)
+        except Exception:
+            sub_el = None
+
+    if sub_el is not None:
+        el_type = sub_el.ShapeType
+        geom_info["element_type"] = el_type
+        try:
+            ebb = sub_el.BoundBox
+            geom_info["bbox_mm"] = {
+                "x": [round(ebb.XMin, 3), round(ebb.XMax, 3)],
+                "y": [round(ebb.YMin, 3), round(ebb.YMax, 3)],
+                "z": [round(ebb.ZMin, 3), round(ebb.ZMax, 3)],
+            }
+        except Exception:
+            pass
+
+        if pt_vec is None:
+            try:
+                pt_vec = sub_el.CenterOfMass
+            except Exception:
+                try:
+                    pt_vec = sub_el.BoundBox.Center
+                except Exception:
+                    pt_vec = App.Vector(0, 0, 0)
+
+        if el_type == "Face":
+            try:
+                geom_info["area_mm2"] = round(float(sub_el.Area), 3)
+            except Exception:
+                pass
+            surf = getattr(sub_el, "Surface", None)
+            if surf is not None:
+                geom_info["surface_type"] = type(surf).__name__
+                try:
+                    u, v = surf.parameter(pt_vec)
+                    n = sub_el.normalAt(u, v)
+                    if n.Length > 1e-9:
+                        n.normalize()
+                        normal_vec = n
+                except Exception:
+                    pass
+                if hasattr(surf, "Radius"):
+                    try:
+                        geom_info["radius_mm"] = round(float(surf.Radius), 4)
+                        geom_info["diameter_mm"] = round(float(surf.Radius) * 2.0, 4)
+                    except Exception:
+                        pass
+                if hasattr(surf, "Axis"):
+                    try:
+                        geom_info["axis"] = _round_vec(surf.Axis, 4)
+                    except Exception:
+                        pass
+                if hasattr(surf, "Center"):
+                    try:
+                        geom_info["center_mm"] = _round_vec(surf.Center, 3)
+                    except Exception:
+                        pass
+
+        elif el_type == "Edge":
+            try:
+                geom_info["length_mm"] = round(float(sub_el.Length), 3)
+            except Exception:
+                pass
+            curve = getattr(sub_el, "Curve", None)
+            if curve is not None:
+                geom_info["curve_type"] = type(curve).__name__
+                if hasattr(curve, "Radius"):
+                    try:
+                        geom_info["radius_mm"] = round(float(curve.Radius), 4)
+                        geom_info["diameter_mm"] = round(float(curve.Radius) * 2.0, 4)
+                    except Exception:
+                        pass
+                if hasattr(curve, "Center"):
+                    try:
+                        geom_info["center_mm"] = _round_vec(curve.Center, 3)
+                    except Exception:
+                        pass
+
+        elif el_type == "Vertex":
+            try:
+                pt_vec = sub_el.Point
+            except Exception:
+                pass
+
+    if pt_vec is None:
+        if sh is not None and not sh.isNull():
+            pt_vec = sh.BoundBox.Center
+        else:
+            pt_vec = App.Vector(0, 0, 0)
+
+    if normal_vec is None:
+        # Default label push vector toward current camera if available
+        try:
+            view = Gui.activeDocument().activeView()
+            cam_dir = view.getViewDirection()
+            n = App.Vector(-cam_dir.x, -cam_dir.y, -cam_dir.z)
+            if n.Length > 1e-9:
+                n.normalize()
+                normal_vec = n
+        except Exception:
+            normal_vec = App.Vector(0.577, -0.577, 0.577)
+
+    return {
+        "part": obj_name,
+        "part_label": part_label,
+        "sub_element": sub_name or "",
+        "point_mm": _round_vec(pt_vec, 3),
+        "normal": _round_vec(normal_vec, 4),
+        "geometry": geom_info,
+    }
+
+
+def _get_or_create_group(doc):
+    grp = doc.getObject(GROUP_NAME)
+    if grp is None:
+        grp = doc.addObject("App::DocumentObjectGroup", GROUP_NAME)
+        grp.Label = GROUP_NAME
+    return grp
+
+
+def _create_or_update_3d_pin(doc, pin: dict) -> None:
+    """Create or update the visible 3D sphere marker + floating App::AnnotationLabel."""
+    if doc is None:
+        return
+    grp = _get_or_create_group(doc)
+    pin_id = int(pin["id"])
+    color_rgb, _hex, text_rgb = PIN_PALETTE[(pin_id - 1) % len(PIN_PALETTE)]
+    sphere_r, label_off = _compute_pin_scale(doc)
+
+    pt = App.Vector(*pin["point_mm"])
+    n = App.Vector(*pin.get("normal", [0.0, -1.0, 0.5]))
+    if n.Length < 1e-6:
+        n = App.Vector(0.0, -1.0, 0.5)
+    n.normalize()
+
+    # Keep label tucked cleanly in frame: if normal points nearly straight at/away from camera,
+    # project it laterally perpendicular to the view direction (with slight per-pin fan angle)
+    lbl_dir = App.Vector(n.x, n.y, n.z)
+    try:
+        view = Gui.activeDocument().activeView()
+        vdir = view.getViewDirection()
+        if vdir.Length > 1e-6:
+            vdir.normalize()
+            if abs(lbl_dir.dot(vdir)) > 0.65:
+                # Project perpendicular to camera view direction
+                side = lbl_dir - vdir * lbl_dir.dot(vdir)
+                if side.Length < 0.25:
+                    ref = App.Vector(0, 0, 1) if abs(vdir.z) < 0.85 else App.Vector(1, 0, 0)
+                    side = vdir.cross(ref)
+                side.normalize()
+                up = side.cross(vdir)
+                if up.Length > 1e-6:
+                    up.normalize()
+                    ang = ((pin_id - 1) % 6) * (math.pi / 3.0) + 0.35
+                    lbl_dir = side * math.cos(ang) + up * math.sin(ang)
+                else:
+                    lbl_dir = side
+                lbl_dir.normalize()
+    except Exception:
+        pass
+
+    # 1. Colored 3D sphere pin at picked point
+    dot_name = f"AgentPin_{pin_id:02d}_Dot"
+    dot = doc.getObject(dot_name)
+    if dot is None:
+        dot = doc.addObject("Part::Feature", dot_name)
+        dot.Shape = Part.makeSphere(sphere_r, pt)
+        grp.addObject(dot)
+    else:
+        dot.Shape = Part.makeSphere(sphere_r, pt)
+    dot.Label = f"Pin #{pin_id} ({pin.get('part_label', pin.get('part', ''))})"
+    vo_dot = getattr(dot, "ViewObject", None)
+    if vo_dot is not None:
+        for prop, val in (
+            ("ShapeColor", color_rgb),
+            ("Transparency", 0),
+            ("Selectable", False),
+            ("DisplayMode", "Shaded"),
+        ):
+            try:
+                setattr(vo_dot, prop, val)
+            except Exception:
+                pass
+
+    # 2. Floating AnnotationLabel with leader line pointing directly to pt
+    lbl_name = f"AgentPin_{pin_id:02d}_Label"
+    lbl = doc.getObject(lbl_name)
+    if lbl is None:
+        lbl = doc.addObject("App::AnnotationLabel", lbl_name)
+        grp.addObject(lbl)
+    note_txt = (pin.get("note") or "").strip()
+    short_note = note_txt if len(note_txt) <= 38 else (note_txt[:35] + "...")
+    lbl.Label = f"Label #{pin_id}"
+    # NOTE: In FreeCAD App::AnnotationLabel, TextPosition is RELATIVE to BasePosition!
+    lbl.BasePosition = pt
+    lbl.TextPosition = lbl_dir * label_off
+    lbl.LabelText = [f"#{pin_id}: {short_note}"] if short_note else [f"#{pin_id}"]
+
+    vo_lbl = getattr(lbl, "ViewObject", None)
+    if vo_lbl is not None:
+        for prop, val in (
+            ("BackgroundColor", color_rgb),
+            ("TextColor", text_rgb),
+            ("FontSize", 12),
+            ("Frame", True),
+        ):
+            try:
+                setattr(vo_lbl, prop, val)
+            except Exception:
+                pass
+
+
+def _remove_3d_pin(doc, pin_id: int) -> None:
+    if doc is None:
+        return
+    for suffix in ("Dot", "Label"):
+        name = f"AgentPin_{pin_id:02d}_{suffix}"
+        if doc.getObject(name) is not None:
+            try:
+                doc.removeObject(name)
+            except Exception:
+                pass
+
+
+def _remove_all_3d_pins(doc) -> None:
+    if doc is None:
+        return
+    to_remove = [o.Name for o in list(doc.Objects) if o.Name.startswith("AgentPin_")]
+    for name in to_remove:
+        try:
+            doc.removeObject(name)
+        except Exception:
+            pass
+    if doc.getObject(GROUP_NAME) is not None:
+        try:
+            doc.removeObject(GROUP_NAME)
+        except Exception:
+            pass
+
+
+def _capture_camera_state() -> dict:
+    info: dict = {}
+    try:
+        view = Gui.activeDocument().activeView()
+        cam = view.getCameraNode()
+        pos = cam.position.getValue().getValue()
+        ori = cam.orientation.getValue().getValue()
+        vdir = view.getViewDirection()
+        info = {
+            "type": view.getCameraType(),
+            "position": [round(float(c), 3) for c in pos],
+            "orientation_quat": [round(float(c), 5) for c in ori],
+            "view_direction": _round_vec(vdir, 4),
+        }
+    except Exception:
+        pass
+    return info
+
+
+class _PinSelectionObserver:
+    """Listens to FreeCAD 3D viewport clicks while Pin Mode is ON."""
+
+    def __init__(self, widget: "AgentAnnotateWidget") -> None:
+        self._widget = widget
+
+    def addSelection(self, doc_name, obj_name, sub_name, pnt) -> None:
+        try:
+            self._widget.on_viewport_click(doc_name, obj_name, sub_name, pnt)
+        except Exception as exc:
+            App.Console.PrintError(f"[AgentAnnotate] Selection callback error: {exc}\n")
+
+
+class _PinCard(QtWidgets.QFrame):
+    """Compact UI card for one numbered 3D annotation pin."""
+
+    note_changed = QtCore.Signal(int, str)
+    focus_requested = QtCore.Signal(int)
+    delete_requested = QtCore.Signal(int)
+
+    def __init__(self, pin: dict, parent=None) -> None:
+        super().__init__(parent)
+        self.pin_id = int(pin["id"])
+        _rgb, hex_col, _trgb = PIN_PALETTE[(self.pin_id - 1) % len(PIN_PALETTE)]
+
+        self.setFrameShape(QtWidgets.QFrame.StyledPanel)
+        self.setStyleSheet(
+            f"_PinCard {{ border: 1px solid rgba(148,163,184,0.35); border-left: 4px solid {hex_col}; "
+            f"border-radius: 5px; padding: 4px; }}"
+        )
+
+        lay = QtWidgets.QVBoxLayout(self)
+        lay.setContentsMargins(6, 5, 6, 5)
+        lay.setSpacing(4)
+
+        # Header row: badge + part/sub + Focus + Delete
+        hdr = QtWidgets.QHBoxLayout()
+        hdr.setSpacing(5)
+        badge = QtWidgets.QLabel(f"#{self.pin_id}")
+        badge.setStyleSheet(
+            f"background-color: {hex_col}; color: #0f172a; font-weight: bold; "
+            f"padding: 1px 6px; border-radius: 3px;"
+        )
+        hdr.addWidget(badge)
+
+        part_str = pin.get("part_label") or pin.get("part", "")
+        sub_str = pin.get("sub_element", "")
+        title_txt = f"{part_str} · {sub_str}" if sub_str else part_str
+        lbl_title = QtWidgets.QLabel(title_txt)
+        lbl_title.setStyleSheet("font-weight: bold;")
+        lbl_title.setWordWrap(True)
+        hdr.addWidget(lbl_title, 1)
+
+        btn_focus = QtWidgets.QToolButton()
+        btn_focus.setText("◎")
+        btn_focus.setToolTip("Select / highlight this pin in the 3D view")
+        btn_focus.clicked.connect(lambda: self.focus_requested.emit(self.pin_id))
+        hdr.addWidget(btn_focus)
+
+        btn_del = QtWidgets.QToolButton()
+        btn_del.setText("✕")
+        btn_del.setToolTip("Delete this pin")
+        btn_del.clicked.connect(lambda: self.delete_requested.emit(self.pin_id))
+        hdr.addWidget(btn_del)
+        lay.addLayout(hdr)
+
+        # Coordinates + geometry metadata line
+        pt = pin["point_mm"]
+        meta_bits = [f"({pt[0]:.2f}, {pt[1]:.2f}, {pt[2]:.2f}) mm"]
+        g = pin.get("geometry") or {}
+        if "diameter_mm" in g:
+            meta_bits.append(f"Ø{g['diameter_mm']:.2f}")
+        elif "length_mm" in g:
+            meta_bits.append(f"L={g['length_mm']:.2f}")
+        if "surface_type" in g:
+            meta_bits.append(g["surface_type"].replace("Geom", ""))
+        lbl_meta = QtWidgets.QLabel("  |  ".join(meta_bits))
+        lbl_meta.setStyleSheet("color: #94a3b8; font-size: 11px;")
+        lbl_meta.setWordWrap(True)
+        lay.addWidget(lbl_meta)
+
+        # Editable note box
+        self.note_edit = QtWidgets.QLineEdit(pin.get("note", ""))
+        self.note_edit.setPlaceholderText("Type change / note for this point...")
+        self.note_edit.textChanged.connect(lambda txt: self.note_changed.emit(self.pin_id, txt))
+        lay.addWidget(self.note_edit)
+
+
+class AgentAnnotateWidget(QtWidgets.QWidget):
+    """Main dockable panel for AgentAnnotate.FCMacro."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.pins: list[dict] = []
+        self.next_id: int = 1
+        self.pin_mode: bool = True
+        self._pins_visible: bool = True
+        self._extra_shot_idx: int = 0
+        self._cards: dict[int, _PinCard] = {}
+        self._observer = _PinSelectionObserver(self)
+        self._live_mtime: float = 0.0
+        self._live_timer = QtCore.QTimer(self)
+        self._live_timer.setInterval(1000)
+        self._live_timer.timeout.connect(self._poll_live_sync)
+
+        self._build_ui()
+        Gui.Selection.addObserver(self._observer)
+        self._try_autoload_existing()
+        self._live_timer.start()
+
+    def _build_ui(self) -> None:
+        root = QtWidgets.QVBoxLayout(self)
+        root.setContentsMargins(8, 8, 8, 8)
+        root.setSpacing(7)
+
+        # Active document label
+        self.lbl_doc = QtWidgets.QLabel("")
+        self.lbl_doc.setStyleSheet("font-size: 11px; color: #94a3b8;")
+        self.lbl_doc.setWordWrap(True)
+        root.addWidget(self.lbl_doc)
+
+        # Top mode controls
+        row_mode = QtWidgets.QHBoxLayout()
+        self.btn_pin_mode = QtWidgets.QPushButton("Pin Mode: ON  (Click 3D Model)")
+        self.btn_pin_mode.setCheckable(True)
+        self.btn_pin_mode.setChecked(True)
+        self.btn_pin_mode.clicked.connect(self._toggle_pin_mode)
+        self._refresh_pin_mode_style()
+        row_mode.addWidget(self.btn_pin_mode, 1)
+
+        self.btn_pin_sel = QtWidgets.QPushButton("+ Pin Selected")
+        self.btn_pin_sel.setToolTip("Drop a pin on the currently selected face/edge/vertex")
+        self.btn_pin_sel.clicked.connect(self.pin_current_selection)
+        row_mode.addWidget(self.btn_pin_sel)
+        root.addLayout(row_mode)
+
+        # Scrollable list of pin cards
+        self.scroll = QtWidgets.QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setMinimumHeight(180)
+        self.cards_container = QtWidgets.QWidget()
+        self.cards_layout = QtWidgets.QVBoxLayout(self.cards_container)
+        self.cards_layout.setContentsMargins(2, 2, 2, 2)
+        self.cards_layout.setSpacing(6)
+        self.cards_layout.addStretch(1)
+        self.scroll.setWidget(self.cards_container)
+        root.addWidget(self.scroll, 1)
+
+        # General note
+        lbl_gen = QtWidgets.QLabel("General Note (overall changes / instructions):")
+        lbl_gen.setStyleSheet("font-weight: bold; font-size: 11px;")
+        root.addWidget(lbl_gen)
+
+        self.txt_general = QtWidgets.QPlainTextEdit()
+        self.txt_general.setPlaceholderText("e.g. Widen chevron by 1 mm, move pin #1 wall back 0.8 mm...")
+        self.txt_general.setMaximumHeight(72)
+        root.addWidget(self.txt_general)
+
+        # Utility buttons row
+        row_util = QtWidgets.QHBoxLayout()
+        btn_vis = QtWidgets.QPushButton("Hide/Show Pins")
+        btn_vis.clicked.connect(self.toggle_pins_visibility)
+        row_util.addWidget(btn_vis)
+
+        btn_load = QtWidgets.QPushButton("Load Saved")
+        btn_load.setToolTip("Load existing <model>_annotations.json beside this document")
+        btn_load.clicked.connect(self.load_saved_annotations)
+        row_util.addWidget(btn_load)
+
+        btn_clear = QtWidgets.QPushButton("Clear All")
+        btn_clear.clicked.connect(self.clear_all_pins)
+        row_util.addWidget(btn_clear)
+        root.addLayout(row_util)
+
+        # Export buttons row
+        row_save = QtWidgets.QHBoxLayout()
+        self.btn_save = QtWidgets.QPushButton("Save for Agent  (JSON + PNG)")
+        self.btn_save.setStyleSheet(
+            "QPushButton { background-color: #0284c7; color: white; font-weight: bold; "
+            "padding: 7px 10px; border-radius: 5px; } "
+            "QPushButton:hover { background-color: #0369a1; }"
+        )
+        self.btn_save.clicked.connect(self.save_for_agent)
+        row_save.addWidget(self.btn_save, 1)
+
+        btn_shot = QtWidgets.QPushButton("+ Extra View")
+        btn_shot.setToolTip("Save an additional camera-angle PNG next to the annotations")
+        btn_shot.clicked.connect(self.save_extra_screenshot)
+        row_save.addWidget(btn_shot)
+        root.addLayout(row_save)
+
+        # Live Hot-Reload row (updates active part in-place without reopening FCStd!)
+        row_live = QtWidgets.QHBoxLayout()
+        self.chk_auto_reload = QtWidgets.QCheckBox("Auto-Reload Live Edits")
+        self.chk_auto_reload.setChecked(True)
+        self.chk_auto_reload.setToolTip(
+            "Watches <doc>_live.json / agent_live_sync.json next to the model and hot-swaps updated BREP/STEP parts in-place"
+        )
+        self.chk_auto_reload.toggled.connect(self._on_auto_reload_toggled)
+        row_live.addWidget(self.chk_auto_reload, 1)
+
+        btn_reload = QtWidgets.QPushButton("Reload Now")
+        btn_reload.setToolTip("Immediately hot-swap updated part geometry into this open document")
+        btn_reload.clicked.connect(lambda: self.reload_live_parts(force=True))
+        row_live.addWidget(btn_reload)
+        root.addLayout(row_live)
+
+        # Status bar
+        self.lbl_status = QtWidgets.QLabel("Ready — click any face/edge in 3D view to drop Pin #1.")
+        self.lbl_status.setStyleSheet("font-size: 11px; color: #38bdf8;")
+        self.lbl_status.setWordWrap(True)
+        root.addWidget(self.lbl_status)
+
+        self._update_doc_label()
+
+    def _refresh_pin_mode_style(self) -> None:
+        if self.pin_mode:
+            self.btn_pin_mode.setText("Pin Mode: ON  (Click 3D Model)")
+            self.btn_pin_mode.setStyleSheet(
+                "QPushButton { background-color: #16a34a; color: white; font-weight: bold; "
+                "padding: 5px 8px; border-radius: 4px; }"
+            )
+        else:
+            self.btn_pin_mode.setText("Pin Mode: OFF  (Normal Select)")
+            self.btn_pin_mode.setStyleSheet("QPushButton { padding: 5px 8px; border-radius: 4px; }")
+
+    def _toggle_pin_mode(self) -> None:
+        self.pin_mode = self.btn_pin_mode.isChecked()
+        self._refresh_pin_mode_style()
+        self.lbl_status.setText(
+            "Pin Mode ON — clicking any solid drops a numbered pin."
+            if self.pin_mode
+            else "Pin Mode OFF — normal selection active (use '+ Pin Selected' anytime)."
+        )
+
+    def _update_doc_label(self) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            self.lbl_doc.setText("No active FreeCAD document open.")
+        else:
+            out_dir, stem = _doc_output_stem(doc)
+            self.lbl_doc.setText(f"Document: {doc.Label}  |  Saves to: {out_dir / (stem + '_annotations.json')}")
+
+    def on_viewport_click(self, doc_name: str, obj_name: str, sub_name: str, pnt) -> None:
+        if not self.pin_mode:
+            return
+        if not obj_name or _is_annotation_object(obj_name):
+            return
+        doc = App.getDocument(doc_name) if doc_name else App.ActiveDocument
+        if doc is None:
+            return
+        self._add_pin_from_pick(doc, obj_name, sub_name, pnt)
+
+    def pin_current_selection(self) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            self.lbl_status.setText("Open a FreeCAD document first.")
+            return
+        sels = Gui.Selection.getSelectionEx()
+        if not sels:
+            self.lbl_status.setText("Select a face, edge, vertex, or part first.")
+            return
+        sel = sels[-1]
+        if _is_annotation_object(sel.ObjectName):
+            self.lbl_status.setText("Select a model part (not an annotation pin).")
+            return
+        sub_name = sel.SubElementNames[-1] if sel.SubElementNames else ""
+        pnt = sel.PickedPoints[-1] if sel.PickedPoints else None
+        self._add_pin_from_pick(doc, sel.ObjectName, sub_name, pnt)
+
+    def _add_pin_from_pick(self, doc, obj_name: str, sub_name: str, pnt) -> None:
+        self._update_doc_label()
+        meta = _inspect_picked_geometry(doc, obj_name, sub_name, pnt)
+        pin = {
+            "id": self.next_id,
+            **meta,
+            "note": "",
+        }
+        self.next_id += 1
+        self.pins.append(pin)
+        _create_or_update_3d_pin(doc, pin)
+        try:
+            doc.recompute()
+        except Exception:
+            pass
+        card = self._append_card(pin)
+        card.note_edit.setFocus()
+        pt = pin["point_mm"]
+        self.lbl_status.setText(
+            f"Added Pin #{pin['id']} on {pin['part_label']} {pin['sub_element']} @ ({pt[0]:.2f}, {pt[1]:.2f}, {pt[2]:.2f})"
+        )
+
+    def _append_card(self, pin: dict) -> _PinCard:
+        card = _PinCard(pin, self.cards_container)
+        card.note_changed.connect(self._on_note_changed)
+        card.focus_requested.connect(self._on_focus_pin)
+        card.delete_requested.connect(self._on_delete_pin)
+        # Insert before trailing stretch
+        self.cards_layout.insertWidget(self.cards_layout.count() - 1, card)
+        self._cards[int(pin["id"])] = card
+        QtCore.QTimer.singleShot(
+            20,
+            lambda: self.scroll.verticalScrollBar().setValue(self.scroll.verticalScrollBar().maximum()),
+        )
+        return card
+
+    def _on_note_changed(self, pin_id: int, text: str) -> None:
+        doc = App.ActiveDocument
+        for p in self.pins:
+            if int(p["id"]) == pin_id:
+                p["note"] = text
+                _create_or_update_3d_pin(doc, p)
+                break
+
+    def _on_focus_pin(self, pin_id: int) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            return
+        dot = doc.getObject(f"AgentPin_{pin_id:02d}_Dot")
+        if dot is not None:
+            prev_mode = self.pin_mode
+            self.pin_mode = False
+            try:
+                Gui.Selection.clearSelection()
+                Gui.Selection.addSelection(doc.Name, dot.Name)
+                Gui.SendMsgToActiveView("ViewSelection")
+            except Exception:
+                pass
+            finally:
+                self.pin_mode = prev_mode
+
+    def _on_delete_pin(self, pin_id: int) -> None:
+        doc = App.ActiveDocument
+        self.pins = [p for p in self.pins if int(p["id"]) != pin_id]
+        _remove_3d_pin(doc, pin_id)
+        card = self._cards.pop(pin_id, None)
+        if card is not None:
+            self.cards_layout.removeWidget(card)
+            card.deleteLater()
+        if not self.pins:
+            self.next_id = 1
+        self.lbl_status.setText(f"Deleted Pin #{pin_id}.")
+
+    def toggle_pins_visibility(self) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            return
+        self._pins_visible = not self._pins_visible
+        for obj in doc.Objects:
+            if obj.Name.startswith("AgentPin_"):
+                try:
+                    obj.Visibility = self._pins_visible
+                except Exception:
+                    pass
+        self.lbl_status.setText("3D pins visible." if self._pins_visible else "3D pins hidden.")
+
+    def clear_all_pins(self) -> None:
+        doc = App.ActiveDocument
+        _remove_all_3d_pins(doc)
+        self.pins.clear()
+        self.next_id = 1
+        for card in list(self._cards.values()):
+            self.cards_layout.removeWidget(card)
+            card.deleteLater()
+        self._cards.clear()
+        self.txt_general.clear()
+        self.lbl_status.setText("Cleared all pins and removed Agent_Annotations group.")
+
+    def _try_autoload_existing(self) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            return
+        out_dir, stem = _doc_output_stem(doc)
+        json_path = out_dir / f"{stem}_annotations.json"
+        if json_path.is_file():
+            self._load_from_path(json_path)
+
+    def load_saved_annotations(self) -> None:
+        doc = App.ActiveDocument
+        out_dir, stem = _doc_output_stem(doc)
+        default_path = out_dir / f"{stem}_annotations.json"
+        if default_path.is_file():
+            self._load_from_path(default_path)
+            return
+        chosen, _ = QtWidgets.QFileDialog.getOpenFileName(
+            self, "Load Agent Annotations JSON", str(out_dir), "JSON Files (*.json)"
+        )
+        if chosen:
+            self._load_from_path(pathlib.Path(chosen))
+
+    def _load_from_path(self, json_path: pathlib.Path) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            return
+        try:
+            data = json.loads(json_path.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            self.lbl_status.setText(f"Failed to read {json_path.name}: {exc}")
+            return
+
+        self.clear_all_pins()
+        self.txt_general.setPlainText(data.get("general_note", ""))
+        max_id = 0
+        for p in data.get("annotations", []):
+            pid = int(p.get("id", max_id + 1))
+            max_id = max(max_id, pid)
+            pin = {
+                "id": pid,
+                "part": p.get("part", ""),
+                "part_label": p.get("part_label", p.get("part", "")),
+                "sub_element": p.get("sub_element", ""),
+                "point_mm": p.get("point_mm", [0.0, 0.0, 0.0]),
+                "normal": p.get("normal", [0.0, -1.0, 0.5]),
+                "geometry": p.get("geometry", {}),
+                "note": p.get("note", ""),
+            }
+            self.pins.append(pin)
+            _create_or_update_3d_pin(doc, pin)
+            self._append_card(pin)
+        self.next_id = max_id + 1
+        try:
+            doc.recompute()
+        except Exception:
+            pass
+        self.lbl_status.setText(f"Loaded {len(self.pins)} pin(s) from {json_path.name}.")
+
+    def _save_viewport_png(self, png_path: pathlib.Path) -> bool:
+        try:
+            view = Gui.activeDocument().activeView()
+            view.saveImage(str(png_path), 1600, 1000, "Current")
+            if png_path.is_file() and png_path.stat().st_size > 0:
+                return True
+        except Exception as exc:
+            App.Console.PrintWarning(f"[AgentAnnotate] saveImage fallback triggered: {exc}\n")
+        try:
+            mw = Gui.getMainWindow()
+            pix = mw.grab()
+            return bool(pix.save(str(png_path), "PNG"))
+        except Exception:
+            return False
+
+    def save_extra_screenshot(self) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            self.lbl_status.setText("No active FreeCAD document.")
+            return
+        out_dir, stem = _doc_output_stem(doc)
+        self._extra_shot_idx += 1
+        png_path = out_dir / f"{stem}_annotated_view{self._extra_shot_idx}.png"
+        ok = self._save_viewport_png(png_path)
+        if ok:
+            QtWidgets.QApplication.clipboard().setText(str(png_path))
+            self.lbl_status.setText(f"Saved extra angle: {png_path.name} (path copied to clipboard).")
+        else:
+            self.lbl_status.setText("Could not capture viewport screenshot.")
+
+    def save_for_agent(self) -> None:
+        doc = App.ActiveDocument
+        if doc is None:
+            self.lbl_status.setText("No active FreeCAD document open.")
+            return
+
+        self._update_doc_label()
+        out_dir, stem = _doc_output_stem(doc)
+        json_path = out_dir / f"{stem}_annotations.json"
+        png_path = out_dir / f"{stem}_annotated.png"
+
+        # Capture viewport screenshot FIRST (with all pins clearly visible)
+        png_ok = self._save_viewport_png(png_path)
+
+        visible_parts = [
+            {"name": o.Name, "label": o.Label}
+            for o in doc.Objects
+            if not _is_annotation_object(o.Name) and getattr(o, "Visibility", True)
+        ]
+
+        payload = {
+            "format": "freecad_agent_annotations_v1",
+            "saved_at": datetime.now().isoformat(timespec="seconds"),
+            "freecad_version": ".".join(str(x) for x in App.Version()[:3]),
+            "document_name": doc.Name,
+            "document_label": doc.Label,
+            "source_file": getattr(doc, "FileName", ""),
+            "screenshot_png": str(png_path) if png_ok else "",
+            "general_note": self.txt_general.toPlainText().strip(),
+            "camera": _capture_camera_state(),
+            "visible_parts": visible_parts,
+            "annotations": self.pins,
+        }
+
+        json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+        clip_text = f"Read FreeCAD annotations: {json_path}"
+        if png_ok:
+            clip_text += f" (screenshot: {png_path})"
+        QtWidgets.QApplication.clipboard().setText(clip_text)
+
+        self.lbl_status.setStyleSheet("font-size: 11px; color: #4ade80;")
+        self.lbl_status.setText(
+            f"Saved {len(self.pins)} pin(s) -> {json_path.name}"
+            + (f" + {png_path.name}" if png_ok else "")
+            + "\nCopied to clipboard — just Ctrl+V in chat!"
+        )
+        App.Console.PrintMessage(f"[AgentAnnotate] {clip_text}\n")
+
+    def _on_auto_reload_toggled(self, enabled: bool) -> None:
+        if enabled:
+            self._live_timer.start()
+            self.lbl_status.setText("Live Auto-Reload ON (watching for agent geometry updates).")
+        else:
+            self._live_timer.stop()
+            self.lbl_status.setText("Live Auto-Reload paused (click 'Reload Now' anytime).")
+
+    def _find_live_manifest(self, doc) -> pathlib.Path | None:
+        out_dir, stem = _doc_output_stem(doc)
+        for cand in (out_dir / f"{stem}_live.json", out_dir / "agent_live_sync.json"):
+            if cand.is_file():
+                return cand
+        return None
+
+    def _poll_live_sync(self) -> None:
+        if not self.chk_auto_reload.isChecked():
+            return
+        self.reload_live_parts(force=False)
+
+    def reload_live_parts(self, force: bool = False) -> bool:
+        """Hot-swap updated .brep/.step part shapes in-place without disturbing camera or visibility."""
+        doc = App.ActiveDocument
+        if doc is None:
+            return False
+        manifest = self._find_live_manifest(doc)
+        if manifest is None:
+            if force:
+                self.lbl_status.setText("No live sync manifest found yet next to this file.")
+            return False
+
+        try:
+            mtime = manifest.stat().st_mtime
+        except OSError:
+            return False
+        if not force and mtime <= self._live_mtime:
+            return False
+
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            if force:
+                self.lbl_status.setText(f"Live manifest read error: {exc}")
+            return False
+
+        updated_names: list[str] = []
+        for entry in data.get("parts", []):
+            shape_file = pathlib.Path(entry.get("shape_path", ""))
+            if not shape_file.is_file():
+                continue
+            target_name = entry.get("object_name", "")
+            match_prefix = entry.get("match_prefix", "")
+
+            obj = doc.getObject(target_name) if target_name else None
+            if obj is None and match_prefix:
+                for cand_obj in doc.Objects:
+                    if cand_obj.Name.startswith(match_prefix) and hasattr(cand_obj, "Shape"):
+                        obj = cand_obj
+                        break
+            if obj is None and target_name:
+                # Create Part::Feature if not yet present in open doc
+                obj = doc.addObject("Part::Feature", target_name)
+
+            if obj is None:
+                continue
+
+            try:
+                ext = shape_file.suffix.lower()
+                if ext == ".brep":
+                    sh = Part.Shape()
+                    sh.read(str(shape_file))
+                else:
+                    sh = Part.read(str(shape_file))
+                if sh.isNull():
+                    continue
+                obj.Shape = sh
+                if entry.get("label"):
+                    obj.Label = str(entry["label"])
+                if entry.get("color") and getattr(obj, "ViewObject", None) is not None:
+                    try:
+                        c = entry["color"]
+                        obj.ViewObject.ShapeColor = (float(c[0]), float(c[1]), float(c[2]))
+                    except Exception:
+                        pass
+                updated_names.append(obj.Label)
+            except Exception as exc:
+                App.Console.PrintError(f"[AgentAnnotate] Hot-reload failed for {shape_file}: {exc}\n")
+
+        if updated_names:
+            self._live_mtime = mtime
+            try:
+                doc.recompute()
+            except Exception:
+                pass
+            stamp = datetime.now().strftime("%H:%M:%S")
+            self.lbl_status.setStyleSheet("font-size: 11px; color: #4ade80;")
+            self.lbl_status.setText(f"Hot-reloaded {', '.join(updated_names)} @ {stamp}!")
+            App.Console.PrintMessage(f"[AgentAnnotate] Hot-reloaded {', '.join(updated_names)} from {manifest.name}\n")
+            return True
+        if force:
+            self.lbl_status.setText("Live manifest checked — no matching part files found.")
+        return False
+
+    def cleanup(self) -> None:
+        try:
+            self._live_timer.stop()
+        except Exception:
+            pass
+        try:
+            Gui.Selection.removeObserver(self._observer)
+        except Exception:
+            pass
+
+
+class AgentAnnotateDock(QtWidgets.QDockWidget):
+    def __init__(self, parent=None) -> None:
+        super().__init__("Agent Annotate", parent)
+        self.setObjectName(DOCK_OBJ_NAME)
+        wa_del = getattr(QtCore.Qt, "WA_DeleteOnClose", None)
+        if wa_del is None:
+            wa_del = QtCore.Qt.WidgetAttribute.WA_DeleteOnClose
+        self.setAttribute(wa_del, True)
+        self.panel = AgentAnnotateWidget(self)
+        self.setWidget(self.panel)
+        self.setMinimumWidth(300)
+
+    def closeEvent(self, event) -> None:
+        self.panel.cleanup()
+        super().closeEvent(event)
+
+
+def launch_agent_annotate() -> None:
+    mw = Gui.getMainWindow()
+    # Cleanly remove any older dock instance so macro updates always load immediately on re-run
+    for old in mw.findChildren(QtWidgets.QDockWidget, DOCK_OBJ_NAME):
+        try:
+            if hasattr(old, "panel"):
+                old.panel.cleanup()
+            old.setObjectName("")
+            mw.removeDockWidget(old)
+            old.close()
+            old.deleteLater()
+        except Exception:
+            pass
+
+    dock = AgentAnnotateDock(mw)
+    area = getattr(QtCore.Qt, "RightDockWidgetArea", None)
+    if area is None:
+        area = QtCore.Qt.DockWidgetArea.RightDockWidgetArea
+    mw.addDockWidget(area, dock)
+    dock.show()
+    dock.raise_()
+    # Keep strong reference on MainWindow so Python GC never collects the dock/observer
+    mw._agent_annotate_dock = dock
+
+
+if __name__ == "__main__":
+    launch_agent_annotate()

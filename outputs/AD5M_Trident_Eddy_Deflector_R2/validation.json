@@ -1,0 +1,119 @@
+{
+  "part": "Eddy_Duo_Air_Deflector_R2",
+  "target_toolhead": "AD5M_Trident_Toolhead_R1",
+  "changes_from_R1": [
+    "Removed \u00d87.70 mm outer counterbore collars completely",
+    "Raised counterbore seat to Y=-19.05 mm (shallow 0.51 mm depth at outer rim, 1.10 mm at center)",
+    "Slimmed twin M3 through-posts to \u00d85.30 mm (\u00d83.30 mm bore, 1.00 mm radial wall)",
+    "Widened center PCB switch clearance corridor from 2.80 mm to 5.20 mm wide x 5.54 mm deep"
+  ],
+  "print_orientation": "Right-side-up (Z_BOT=315.0 flat on print bed Z=0, support-free)",
+  "cad_valid": true,
+  "cad_solids": 1,
+  "cad_volume_mm3": 1848.067,
+  "stl_print_pose": "Eddy_Duo_Air_Deflector_PrintPose_R2.stl",
+  "stl_is_solid": true,
+  "stl_has_non_manifolds": false,
+  "stl_facets": 10990,
+  "stl_volume_mm3": 1848.083,
+  "stl_volume_delta_pct": 0.0009,
+  "print_bed_contact_area_mm2": 38.39,
+  "assembly_bbox_mm": {
+    "x": [
+      -11.5,
+      11.5
+    ],
+    "y": [
+      -21.25,
+      -13.46
+    ],
+    "z": [
+      315.0,
+      349.0
+    ]
+  },
+  "print_pose_bbox_mm": {
+    "x": [
+      0.0,
+      23.0
+    ],
+    "y": [
+      0.074,
+      7.79
+    ],
+    "z": [
+      0.0,
+      34.0
+    ]
+  },
+  "switch_corridor_mm": {
+    "clear_x_range": [
+      -2.6,
+      2.6
+    ],
+    "clear_width_mm": 5.2,
+    "clear_depth_at_center_mm": 5.54,
+    "post_od_mm": 5.3
+  },
+  "mounting_datums_mm": {
+    "bolt_centers_x": [
+      -5.25,
+      5.25
+    ],
+    "bolt_center_z": 332.88,
+    "pcb_front_y": -13.46,
+    "cb_seat_y": -19.05,
+    "cb_depth_outer_rim_mm": 0.51,
+    "cb_depth_center_mm": 1.1,
+    "m3_bore_dia_mm": 3.3,
+    "m3_counterbore_dia_mm": 5.9,
+    "bhcs_head_clearance_to_heatsink_mm": 2.19,
+    "shcs_head_clearance_to_heatsink_mm": 0.84,
+    "recommended_bolt": "2x M3x20 BHCS (recommended, 2.19 mm heatsink gap) or 2x M3x20 SHCS (0.84 mm gap)"
+  },
+  "nominal_collisions": {
+    "Ref_Bambu_X1C_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 2.0494
+    },
+    "A4T_Cowling": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 1.65
+    },
+    "Xol_Carriage_MGN12H": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.5983
+    },
+    "Xol_Eddie_Module": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 5.61
+    },
+    "Xol_Eddy_Spacer": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 1.61
+    }
+  },
+  "eddy_duo_shell_check": {
+    "smd_or_pcb_penetrations": [],
+    "count": 0,
+    "min_dist_mm": 0.3748
+  },
+  "z_slot_adjustment_checks": {
+    "dz_-1.5mm": {
+      "Xol_Carriage_overlap_mm3": 0.0,
+      "Xol_Carriage_min_dist_mm": 0.5071,
+      "A4T_Cowling_overlap_mm3": 0.0,
+      "A4T_Cowling_min_dist_mm": 1.65,
+      "Hotend_overlap_mm3": 0.0,
+      "Hotend_min_dist_mm": 2.0494
+    },
+    "dz_+1.5mm": {
+      "Xol_Carriage_overlap_mm3": 0.0,
+      "Xol_Carriage_min_dist_mm": 0.152,
+      "A4T_Cowling_overlap_mm3": 0.0,
+      "A4T_Cowling_min_dist_mm": 1.65,
+      "Hotend_overlap_mm3": 0.0,
+      "Hotend_min_dist_mm": 2.0494
+    }
+  }
+}
