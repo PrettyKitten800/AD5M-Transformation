@@ -1,0 +1,41 @@
+{
+  "datums_mm": {
+    "X_FIL": 0.0,
+    "Y_FIL": -35.0,
+    "Z_NOZZLE": 307.74,
+    "Z_MOUNT_TOP": 387.27,
+    "PROBE_MOUNT_M3_Z": 332.83
+  },
+  "cased_eddy_mm": {
+    "bbox": {
+      "x": [
+        -9.05,
+        9.05
+      ],
+      "y": [
+        -17.8,
+        0.5
+      ],
+      "z": [
+        309.93,
+        343.73
+      ]
+    },
+    "coil_bottom_above_nozzle_mm": 2.19,
+    "rear_of_bambu_to_eddy_back_gap_y_mm": 9.35,
+    "eddy_y_offset_nominal_mm": 26.35,
+    "pin1_45deg_ramp_normal_gap_mm": 0.54,
+    "pin2_foot_face_y_gap_mm": 0.5,
+    "solid_valid": true,
+    "solid_volume_mm3": 4890.76
+  },
+  "overlaps_mm3": {
+    "cased_eddy_vs_carrier": 0.0,
+    "cased_eddy_vs_front_plate": 0.0,
+    "cased_eddy_vs_left_duct": 0.0,
+    "cased_eddy_vs_right_duct": 0.0,
+    "cased_eddy_vs_bambu": 0.0,
+    "bambu_vs_left_duct": 4.8444,
+    "bambu_vs_right_duct": 0.0
+  }
+}
