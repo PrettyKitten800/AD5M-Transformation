@@ -1,0 +1,83 @@
+{
+  "datums_mm": {
+    "X_FIL": 0.0,
+    "Y_FIL": -35.0,
+    "Z_NOZZLE": 307.74,
+    "Z_MOUNT_TOP": 387.27
+  },
+  "key_measurements_mm": {
+    "bambu_bbox": {
+      "x": [
+        -14.25,
+        10.75
+      ],
+      "y": [
+        -42.85,
+        -27.15
+      ],
+      "z": [
+        307.74,
+        355.24
+      ]
+    },
+    "eddy_bare_bbox": {
+      "x": [
+        -7.04,
+        7.04
+      ],
+      "y": [
+        -6.85,
+        9.34
+      ],
+      "z": [
+        310.54,
+        342.18
+      ]
+    },
+    "probe_mount_bbox": {
+      "x": [
+        -25.8,
+        25.8
+      ],
+      "y": [
+        -22.12,
+        3.5
+      ],
+      "z": [
+        311.83,
+        336.33
+      ]
+    },
+    "orbiter_bbox": {
+      "x": [
+        -29.09,
+        30.19
+      ],
+      "y": [
+        -49.14,
+        0.36
+      ],
+      "z": [
+        383.58,
+        434.48
+      ]
+    },
+    "axial_2510_z": [
+      330.41,
+      356.21
+    ],
+    "eddy_coil_above_nozzle_mm": 2.8,
+    "eddy_pcb_to_bambu_gap_y_mm": 30.65,
+    "eddy_coil_to_bambu_gap_y_mm": 20.3,
+    "bambu_to_blank_mount_gap_z_mm": 18.42
+  },
+  "overlaps_mm3": {
+    "bambu_vs_left_duct": 4.8444,
+    "bambu_vs_right_duct": 0.0,
+    "bambu_vs_faceplate": 0.0,
+    "bambu_vs_2510": 0.0,
+    "eddy_vs_carrier": 4.9078,
+    "eddy_vs_front_plate": 0.0,
+    "orbiter_vs_mount": 299.4809
+  }
+}
