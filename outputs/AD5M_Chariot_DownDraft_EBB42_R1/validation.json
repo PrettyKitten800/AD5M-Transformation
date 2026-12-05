@@ -1,0 +1,37 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_EBB42_R1",
+  "generated_at": "2026-12-05T13:10:39",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 2626.71,
+  "print_pose": "Bottom flat face (Z_asm=387.67) on build plate Z=0.000 (100% support-free)",
+  "stl_file": "DD_EBB42_Front_Mount_R1.stl",
+  "stl_facets": 3342,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    46.0,
+    10.66,
+    12.93
+  ],
+  "ebb42_frontmost_y_mm": -64.59,
+  "faceplate_nose_y_mm": -64.4,
+  "collisions_mm3": {
+    "Mount_vs_Ref_BTT_EBB42": 0.0,
+    "Mount_vs_Ref_Orbiter_v25": 0.0,
+    "Mount_vs_DD_Bambu_TZ20_Mount_R3": 0.0,
+    "Mount_vs_DD_4010_Front_Mount_Low_R3": 0.0,
+    "Mount_vs_DD_4010_Fan_Mount_Left_R3": 0.0,
+    "Mount_vs_DD_4010_Fan_Mount_Right_R3": 0.0,
+    "EBB42_vs_Ref_Orbiter_v25": 0.0
+  },
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 2626.96,
+    "z_bounds_mm": [
+      0.0,
+      12.93
+    ]
+  }
+}
