@@ -1,0 +1,26 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_R6",
+  "generated_at": "2026-12-05T21:14:32",
+  "change_vs_r5": "Trimmed Blank_Mount overhanging 0.40 mm front corner chamfers (#1/#2) cleanly back to the R=1.50 mm front corner fillets (#3/#4) all the way up to the Z=381.67 flange underside.",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 26194.11,
+  "stl_file": "DD_Bambu_TZ20_Mount_R6.stl",
+  "stl_facets": 11810,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    51.13,
+    44.61,
+    39.12
+  ],
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 26199.85,
+    "z_bounds_mm": [
+      0.0,
+      39.12
+    ]
+  }
+}

@@ -221,6 +221,20 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
         if abs(e.BoundBox.ZMin - Z_BAMBU_NECK_BOT) < 0.05 and abs(e.BoundBox.ZMax - Z_BAMBU_NECK_BOT) < 0.05
     ]
     trunk = trunk.makeChamfer(0.40, bot_edges)
+    # Trim Blank_Mount's overhanging 0.40 mm front corner chamfers (Z=376.36..382.07) cleanly back
+    # to our exact R=1.50 mm front corner cylinders (centers ±10.30, -46.403) right up to the
+    # underside of the top flange (Z=381.67), so both front R=1.50 mm fillets flow unbroken up to the flange!
+    front_chamfer_trims = []
+    for sx in (-1.0, +1.0):
+        cx = sx * (X_WALL - CORNER_FILLET_R)  # ±10.30 mm
+        cy = Y_FRONT + CORNER_FILLET_R        # -46.403 mm
+        x0 = cx if sx > 0 else -(X_WALL + 0.50)
+        dx = (X_WALL + 0.50) - cx if sx > 0 else cx - (-(X_WALL + 0.50))
+        corner_box = Part.makeBox(dx, cy - (Y_FRONT - 0.50), 381.67 - 374.50, App.Vector(x0, Y_FRONT - 0.50, 374.50))
+        corner_cyl = Part.makeCylinder(CORNER_FILLET_R, 10.0, App.Vector(cx, cy, 373.50), App.Vector(0, 0, 1))
+        front_chamfer_trims.append(corner_box.cut(corner_cyl))
+    body = body.cut(Part.makeCompound(front_chamfer_trims))
+
     body = body.fuse(trunk)
     try:
         cleaned_body = body.removeSplitter()
