@@ -255,15 +255,24 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
     # 4c. Coaxial PTFE pass-through bore (Ø4.40 mm) from Z=354.5 straight up through top face
     cuts.append(Part.makeCylinder(2.20, 35.0, App.Vector(X_FIL, Y_FIL, Z_BAMBU_TOP - 1.0), App.Vector(0, 0, 1)))
 
-    # 4d. Bambu/TZ 2.0 top neck pocket (7.90 mm X x 12.60 mm Y, Z=348.74..355.24) + 0.4 mm bottom lead-in bevel
-    cuts.append(
-        Part.makeBox(
-            7.90,
-            12.60,
-            Z_BAMBU_TOP - (Z_BAMBU_NECK_BOT - 0.5),
-            App.Vector(-3.95, Y_FIL - 6.30, Z_BAMBU_NECK_BOT - 0.5),
-        )
+    # 4d. Bambu/TZ 2.0 top neck pocket (7.90 mm X x 12.60 mm Y, Z=348.55..355.24) with keyed
+    #     front ceiling step/ramp matching the X1C/TZ 2.0 heatsink top dip (#1 flat at Z=353.632,
+    #     #2 45-deg ramp Y=-39.0..-37.5) with +0.20 mm clearance (+0.40 mm bottom lead-in bevel):
+    #       - Front ceiling (Y=-41.30..-39.15): Z = 353.83 mm (+0.20 mm above #1 step)
+    #       - 45-deg ramp (Y=-39.15..-37.74):   Z = 353.83 -> 355.24 mm (+0.20 mm above #2 ramp)
+    #       - Main ceiling (Y=-37.74..-28.70):  Z = 355.24 mm (around Ø4.40 PTFE bore)
+    neck_yz = Part.makePolygon(
+        [
+            App.Vector(-3.95, Y_FIL - 6.30, Z_BAMBU_NECK_BOT - 0.50),
+            App.Vector(-3.95, Y_FIL + 6.30, Z_BAMBU_NECK_BOT - 0.50),
+            App.Vector(-3.95, Y_FIL + 6.30, Z_BAMBU_TOP),
+            App.Vector(-3.95, -37.74, Z_BAMBU_TOP),
+            App.Vector(-3.95, -39.15, 353.83),
+            App.Vector(-3.95, Y_FIL - 6.30, 353.83),
+            App.Vector(-3.95, Y_FIL - 6.30, Z_BAMBU_NECK_BOT - 0.50),
+        ]
     )
+    cuts.append(Part.Face(neck_yz).extrude(App.Vector(7.90, 0.0, 0.0)))
     w_in0 = Part.makePolygon(
         [
             App.Vector(-4.35, Y_FIL - 6.70, Z_BAMBU_NECK_BOT - 0.05),

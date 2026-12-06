@@ -1,0 +1,26 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_R7",
+  "generated_at": "2026-12-05T21:18:03",
+  "change_vs_r6": "Modeled the X1C/TZ 2.0 front top-neck dip (#1 flat step at Z=353.83, #2 45-deg ramp Y=-39.15..-37.74, +0.20 mm clearance) directly into the neck-pocket ceiling for positive 0-deg keying and anti-tilt support.",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 26225.91,
+  "stl_file": "DD_Bambu_TZ20_Mount_R7.stl",
+  "stl_facets": 11818,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    51.13,
+    44.61,
+    39.12
+  ],
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 26231.66,
+    "z_bounds_mm": [
+      0.0,
+      39.12
+    ]
+  }
+}
