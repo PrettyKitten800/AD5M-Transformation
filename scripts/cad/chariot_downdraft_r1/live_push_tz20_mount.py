@@ -139,8 +139,9 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
 
     # Clean rear-bay filler from Z=374.50 up to Z_MOUNT_TOP (387.67), flush with Y=-21.20 and inner
     # Chariot-ear walls X=±8.80 (with matching 0.40 mm top rim chamfer at Y=-21.20, Z=387.27..387.67).
-    # Also fills the two residual 0.5 mm Blank_Mount boss-cavity dimples inside the X=±8.80 ear walls
-    # (Y=-21.4..-18.5, Z=380.5..385.8) so both inner ear walls and the center rear wall are single flat planes.
+    # For the two inner Chariot-ear vertical fillets (X=±8.80..±10.5, Y=-19.39..-17.38), extract the
+    # exact undamaged XY cross-section at Z=378.5 from blank_baked and extrude straight up through
+    # Z=386.5 so both inner fillets flow continuously from Z=375.47 to Z=387.27 with zero step/seam.
     rear_fill_yz = Part.makePolygon(
         [
             App.Vector(-11.40, -26.50, 374.50),
@@ -152,12 +153,22 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
         ]
     )
     rear_fill = Part.Face(rear_fill_yz).extrude(App.Vector(22.80, 0, 0))
-    ear_dimple_l = Part.makeBox(2.60, 2.90, 5.50, App.Vector(-11.40, -21.40, 380.50))
-    ear_dimple_r = Part.makeBox(2.60, 2.90, 5.50, App.Vector(+8.80, -21.40, 380.50))
+    ear_fillet_fills = []
+    for x0 in (-11.40, +8.60):
+        slab = blank_baked.common(Part.makeBox(2.80, 4.00, 1.00, App.Vector(x0, -21.40, 377.50)))
+        top_faces = [
+            f
+            for f in slab.Faces
+            if isinstance(f.Surface, Part.Plane)
+            and abs(f.BoundBox.ZMin - 378.50) < 0.01
+            and abs(f.BoundBox.ZMax - 378.50) < 0.01
+        ]
+        for tf in top_faces:
+            ear_fillet_fills.append(tf.extrude(App.Vector(0.0, 0.0, 8.00)))
     # Trim any hanging Ø7.60 circular boss overhang protruding behind Y=-21.20 inside X=[-8.80,+8.80]
     rear_bay_trim = Part.makeBox(17.60, 4.00, 14.00, App.Vector(-8.80, -21.20, 374.50))
     body = body.cut(rear_bay_trim)
-    body = body.fuse(Part.makeCompound([rear_fill, ear_dimple_l, ear_dimple_r]))
+    body = body.fuse(Part.makeCompound([rear_fill] + ear_fillet_fills))
 
     # Rear relief cut below Z=374.50 (planar 19-deg bevel from Y=-21.20 at Z=374.50 to Y=-26.00 at Z=360.50..348.55)
     rear_cut_poly = Part.makePolygon(

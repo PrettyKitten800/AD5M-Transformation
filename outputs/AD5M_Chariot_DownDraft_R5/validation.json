@@ -1,0 +1,26 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_R5",
+  "generated_at": "2026-12-05T21:11:22",
+  "change_vs_r4": "Matched both inner rear Chariot-ear fillet fills exactly to the native Z=378.5 vertical fillet contour (Face134 & mirror), removing the rectangular step tabs.",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 26198.34,
+  "stl_file": "DD_Bambu_TZ20_Mount_R5.stl",
+  "stl_facets": 11762,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    51.13,
+    44.61,
+    39.12
+  ],
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 26204.14,
+    "z_bounds_mm": [
+      0.0,
+      39.12
+    ]
+  }
+}
