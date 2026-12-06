@@ -122,6 +122,9 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
     # 3. Seamless coplanar trunk using TRUE PLANAR EXTRUSION + R=1.50 mm fillets on all 4 matching
     #    outer corner sets (lower vertical + upper slanted + continuous top blend) and a smooth
     #    0.40 mm bottom perimeter bevel wrapped around all 4 rounded corners.
+    #    Extends cleanly up to Z_MOUNT_TOP (387.67) inside the rear center bay (X=[-8.80,+8.80], Y=-21.20)
+    #    so the two unused Blank_Mount Ø5.00 rear pockets & ~40 jagged boss/ledge faces disappear into
+    #    one single unbroken flowing rear wall!
     CORNER_FILLET_R = 1.50
     w_sharp = Part.makePolygon(
         [
@@ -133,6 +136,28 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
         ]
     )
     trunk = Part.Face(w_sharp).extrude(App.Vector(0, 0, 383.40 - Z_BAMBU_NECK_BOT))
+
+    # Clean rear-bay filler from Z=374.50 up to Z_MOUNT_TOP (387.67), flush with Y=-21.20 and inner
+    # Chariot-ear walls X=±8.80 (with matching 0.40 mm top rim chamfer at Y=-21.20, Z=387.27..387.67).
+    # Also fills the two residual 0.5 mm Blank_Mount boss-cavity dimples inside the X=±8.80 ear walls
+    # (Y=-21.4..-18.5, Z=380.5..385.8) so both inner ear walls and the center rear wall are single flat planes.
+    rear_fill_yz = Part.makePolygon(
+        [
+            App.Vector(-11.40, -26.50, 374.50),
+            App.Vector(-11.40, -21.20, 374.50),
+            App.Vector(-11.40, -21.20, Z_MOUNT_TOP - 0.40),
+            App.Vector(-11.40, -21.60, Z_MOUNT_TOP),
+            App.Vector(-11.40, -26.50, Z_MOUNT_TOP),
+            App.Vector(-11.40, -26.50, 374.50),
+        ]
+    )
+    rear_fill = Part.Face(rear_fill_yz).extrude(App.Vector(22.80, 0, 0))
+    ear_dimple_l = Part.makeBox(2.60, 2.90, 5.50, App.Vector(-11.40, -21.40, 380.50))
+    ear_dimple_r = Part.makeBox(2.60, 2.90, 5.50, App.Vector(+8.80, -21.40, 380.50))
+    # Trim any hanging Ø7.60 circular boss overhang protruding behind Y=-21.20 inside X=[-8.80,+8.80]
+    rear_bay_trim = Part.makeBox(17.60, 4.00, 14.00, App.Vector(-8.80, -21.20, 374.50))
+    body = body.cut(rear_bay_trim)
+    body = body.fuse(Part.makeCompound([rear_fill, ear_dimple_l, ear_dimple_r]))
 
     # Rear relief cut below Z=374.50 (planar 19-deg bevel from Y=-21.20 at Z=374.50 to Y=-26.00 at Z=360.50..348.55)
     rear_cut_poly = Part.makePolygon(
@@ -195,9 +220,7 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
 
     # 4. All precision cuts
     cuts = []
-    # 4a. Preserve Blank_Mount's 2x rear Ø5.00 alignment/PCB bores at (±7.30, -22.52), Z=380.67..385.67
-    for hx in (-7.27, +7.33):
-        cuts.append(Part.makeCylinder(2.50, 5.20, App.Vector(hx, -22.52, 380.67), App.Vector(0, 0, 1)))
+    # (Unused Blank_Mount rear Ø5.00 pockets at (±7.30, -22.52) intentionally removed — filled solid above!)
 
     # 4b. Re-bore 4x duct-mount heat-sets to Ø4.00 x 6.00 mm (M3x4.6x5.7) + 0.4 mm bottom entry chamfer
     for hx, hy in DUCT_HS_XY:
@@ -295,6 +318,8 @@ def main() -> None:
     rd = doc.getObject("DD_4010_Fan_Mount_Right").Shape.copy()
     fp = doc.getObject("DD_4010_Front_Mount_Low").Shape.copy()
     cfp = doc.getObject("Chariot_Front_Plate").Shape.copy()
+    cmc = doc.getObject("Chariot_Main_Carriage").Shape.copy()
+    orb = doc.getObject("Ref_Orbiter_v25").Shape.copy()
     fan = doc.getObject("Ref_2510_Axial_Fan").Shape.copy()
     bambu_0deg = bake_identity(doc.getObject("Ref_Bambu_X1C_Hotend").Shape.copy(), "bambu")
     eddy = doc.getObject("Ref_BTT_Eddy_Duo_Cased").Shape.copy()
@@ -306,7 +331,7 @@ def main() -> None:
     tz_mount = build_tz20_mount_seamless(blank_baked)
     mb = tz_mount.BoundBox
     v_zmax = max(v.Z for v in tz_mount.Vertexes)
-    print(f"  valid={tz_mount.isValid()} solids={len(tz_mount.Solids)} vol={tz_mount.Volume:.1f} mm^3 (max vZ={v_zmax:.2f})", flush=True)
+    print(f"  valid={tz_mount.isValid()} solids={len(tz_mount.Solids)} faces={len(tz_mount.Faces)} vol={tz_mount.Volume:.1f} mm^3 (max vZ={v_zmax:.2f})", flush=True)
 
     # Verify the 5 merged faces (Left, Right, Front, Front-Left chamfer, Front-Right chamfer) span full Z!
     print("\n=== VERIFYING 5 SEAMLESS MERGED FACES ===")
@@ -322,6 +347,7 @@ def main() -> None:
         ("RightDuct", rd),
         ("Faceplate", fp),
         ("Chariot_Front_Plate", cfp),
+        ("Chariot_Main_Carriage", cmc),
         ("Ref_2510_Axial_Fan", fan),
         ("Ref_BTT_Eddy_Duo_Cased", eddy),
         ("Ref_Bambu_0deg", bambu_0deg),
@@ -333,7 +359,7 @@ def main() -> None:
 
     manifest = {
         "updated_at": datetime.now().isoformat(timespec="seconds"),
-        "note": "Live update: DD_Bambu_TZ20_Mount R1.50 fillets on all 4 matching vertical+slanted trunk corner sets + wrapped bottom bevel",
+        "note": "Live update: DD_Bambu_TZ20_Mount with unused rear Ø5.00 pockets & boss steps removed into one clean flowing rear wall",
         "parts": [
             {
                 "match_prefix": "DD_Blank_Hotend_Mount",

@@ -1,0 +1,26 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_R4",
+  "generated_at": "2026-12-05T21:08:09",
+  "change_vs_r3": "Removed unused Blank_Mount rear \u00d85.00 pockets, hanging \u00d87.60 bosses, Y=-23.40 step ledge, and inner ear dimples into a single continuous flowing rear wall at Y=-21.20.",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 26200.06,
+  "stl_file": "DD_Bambu_TZ20_Mount_R4.stl",
+  "stl_facets": 11546,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    51.13,
+    44.61,
+    39.12
+  ],
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 26205.95,
+    "z_bounds_mm": [
+      0.0,
+      39.12
+    ]
+  }
+}
