@@ -34,7 +34,7 @@ SCRATCH_PNG = Path(
 X_FIL = 0.00
 Y_FIL = -35.00
 Z_NOZZLE = 307.74
-Z_MOUNT_TOP = 387.67
+Z_MOUNT_TOP = 387.667  # Exact Blank_Mount top plane so rear_fill merges with zero seam line
 Z_BAMBU_TOP = 355.24
 Z_BAMBU_NECK_BOT = 348.55  # 0.28 mm air gap above 348.27 mm top fin; gives 0.62 mm (3-layer) floor under side-entry nut slots
 Z_BAMBU_M3 = Z_NOZZLE + 44.23  # 351.97 mm
@@ -253,7 +253,24 @@ def build_tz20_mount_seamless(blank_baked: Part.Shape) -> Part.Shape:
         cuts.append(Part.makeCone(2.40, 2.00, 0.45, App.Vector(hx, hy, 381.62), App.Vector(0, 0, 1)))
 
     # 4c. Coaxial PTFE pass-through bore (Ø4.40 mm) from Z=354.5 straight up through top face
+    #     + shallow 30-deg, 2.00 mm radial-width top funnel chamfer (r=2.25 -> 4.25 mm, depth=1.155 mm)
     cuts.append(Part.makeCylinder(2.20, 35.0, App.Vector(X_FIL, Y_FIL, Z_BAMBU_TOP - 1.0), App.Vector(0, 0, 1)))
+    ptfe_r_in = 2.25
+    ptfe_chamf_w = 2.00
+    ptfe_chamf_deg = 30.0
+    ptfe_chamf_h = ptfe_chamf_w * math.tan(math.radians(ptfe_chamf_deg))  # 1.1547 mm
+    # Extend 0.50 mm above Z_MOUNT_TOP along the exact 30-deg slope for clean boolean opening
+    ptfe_ext_h = 0.50
+    ptfe_ext_r = ptfe_ext_h / math.tan(math.radians(ptfe_chamf_deg))
+    cuts.append(
+        Part.makeCone(
+            ptfe_r_in,
+            ptfe_r_in + ptfe_chamf_w + ptfe_ext_r,
+            ptfe_chamf_h + ptfe_ext_h,
+            App.Vector(X_FIL, Y_FIL, Z_MOUNT_TOP - ptfe_chamf_h),
+            App.Vector(0, 0, 1),
+        )
+    )
 
     # 4d. Bambu/TZ 2.0 top neck pocket (7.90 mm X x 12.60 mm Y, Z=348.55..355.24) with keyed
     #     front ceiling step/ramp matching the X1C/TZ 2.0 heatsink top dip (#1 flat at Z=353.632,

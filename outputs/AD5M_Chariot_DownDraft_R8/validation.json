@@ -1,0 +1,26 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_R8",
+  "generated_at": "2026-12-05T21:20:33",
+  "change_vs_r7": "Replaced 0.40 mm 45-deg PTFE entry bevel with a 2.00 mm radial-width, 30-deg shallow cone chamfer (\u00d84.50 -> \u00d88.50 mm, 1.155 mm deep) and matched Z_MOUNT_TOP=387.667 exactly to merge the rear-fill top seam.",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 26205.47,
+  "stl_file": "DD_Bambu_TZ20_Mount_R8.stl",
+  "stl_facets": 12032,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    51.13,
+    44.61,
+    39.12
+  ],
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 26211.35,
+    "z_bounds_mm": [
+      0.0,
+      39.117
+    ]
+  }
+}
