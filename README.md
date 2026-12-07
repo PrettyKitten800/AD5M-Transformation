@@ -1,8 +1,8 @@
-# The Moron Tridont Project (AD5M-Transformation)
+# Top Percentage Rattata Mod (`TPR Mod` / AD5M-Transformation)
 
 Mods to turn a FlashForge AD5M into a frankenstein'd Trident-like AWD printer.
 
-This repository is the shared file workspace for **The Moron Tridont Project** (FlashForge AD5M conversion): build notes, hardware references, printable toolhead brackets and CAD scripts. The printer currently runs the `R8` BambuMod × Orbiter v2.5 housing with the `R4` fan shroud, an Orbiter v2.5 + LDO extruder, a TZ 2.0 clone hotend, EBB42 V1.2.1 and Eddy Duo (both on CAN), and Kalico + eddy-ng on an Intel host. The full table is in [CURRENT_TOOLHEAD_SPEC.md](CURRENT_TOOLHEAD_SPEC.md). Gantry/rail changes and a future tool changer are longer-term work.
+This repository is the shared file workspace for the **Top Percentage Rattata Mod** (`TPR Mod`, formerly *The Moron Tridont Project* — FlashForge AD5M conversion): build notes, hardware references, printable toolhead brackets and CAD scripts. The printer currently runs the `R8` BambuMod × Orbiter v2.5 housing with the `R4` fan shroud, an Orbiter v2.5 + LDO extruder, a TZ 2.0 clone hotend, EBB42 V1.2.1 and Eddy Duo (both on CAN), and Kalico + eddy-ng on an Intel host. The full table is in [CURRENT_TOOLHEAD_SPEC.md](CURRENT_TOOLHEAD_SPEC.md). Gantry/rail changes and a future tool changer are longer-term work.
 
 ## Current printable designs
 

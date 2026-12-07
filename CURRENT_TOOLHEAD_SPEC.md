@@ -1,4 +1,4 @@
-# The Moron Tridont Project — Current Toolhead Specification
+# Top Percentage Rattata Mod (`TPR Mod`) — Current Toolhead Specification
 
 Updated November 20, 2026, from the user's confirmation of the installed hardware and the [2026-11-19 Kalico snapshot](klipper/2026-11-19-kalico/).
 

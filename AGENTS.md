@@ -1,4 +1,4 @@
-# The Moron Tridont Project — Working Instructions
+# Top Percentage Rattata Mod (`TPR Mod`) — Working Instructions
 
 Read README.md and CURRENT_TOOLHEAD_SPEC.md before changing designs. The table in CURRENT_TOOLHEAD_SPEC.md is the record of what is physically installed. As of 2026-11-20 that is the `R8` BambuMod × Orbiter v2.5 housing with the `R4` fan shroud, Orbiter v2.5 + LDO extruder, a TZ 2.0 clone hotend (X1C-style mount) whose nozzle sits 6.335 mm right of the toolhead centerline so the Orbiter motor stays centered (Klipper X limits already shifted +6.3 mm to match), EBB42 V1.2.1 and Eddy Duo both on CAN, and Kalico + eddy-ng on an Intel host. EBB42 V1.2.1 is confirmed; do not revert to EBB36 or Gen2. The Dragon Burner path is dropped.
 
@@ -41,7 +41,7 @@ This repository is accessed by multiple agent harnesses (including ChatGPT / Cod
 - **[klipper/2026-11-17/](klipper/2026-11-17/):** Baseline installed configuration/calibration, [host services/configs](klipper/2026-11-17/host/), and [Intel host migration handoff](klipper/2026-11-17/migration/). Both EBB42 and Eddy use CAN; Z→Y→X homing order; front Y minimum 12, rear Y maximum 220, purge Y15, Y SGTHRS 64, nozzle 0.4. Keep historical CAD designs and old config backups separate from the active include list in `MANIFEST.json`. A small Siraya ASA-GF first layer completed cleanly (`260/105 °C`); full-bed/long-print qualification remains separate.
 
 ## Standing OrcaSlicer profile defaults (user-confirmed 2026-12-07)
-For all current and future Moron Tridont / `TPR Mod` OrcaSlicer profiles:
+For all current and future Top Percentage Rattata Mod (`TPR Mod`, formerly `Moron Tridont`) OrcaSlicer profiles:
 - `enable_arc_fitting: "enabled"`
 - `slice_closing_radius: "0.01"`
 - `resolution: "0.005"`

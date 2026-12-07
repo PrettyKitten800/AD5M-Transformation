@@ -1,4 +1,4 @@
-# The Moron Tridont Project — Build Log
+# Top Percentage Rattata Mod (`TPR Mod`) — Build Log
 
 > A FlashForge Adventurer 5M (AD5M) being turned, one stage at a time, into a Trident-like AWD printer.
 > This log is the running record of what was done, when, what it changed, and what is still open.

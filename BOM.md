@@ -1,6 +1,6 @@
-# The Moron Tridont Project — Official Bill of Materials (`BOM.md`)
+# Top Percentage Rattata Mod (`TPR Mod`) — Official Bill of Materials (`BOM.md`)
 
-> **Canonical single-document hardware & parts BOM** for turning a FlashForge Adventurer 5M (AD5M) into **The Moron Tridont** (installed Phases 1–4 + Phase 5 miniature Voron Trident `3× MGN12H 300 mm` CoreXY gantry + future Phases 6–8).
+> **Canonical single-document hardware & parts BOM** for turning a FlashForge Adventurer 5M (AD5M) into the **Top Percentage Rattata Mod (`TPR Mod`)** (installed Phases 1–4 + Phase 5 miniature Voron Trident `3× MGN12H 300 mm` CoreXY gantry + future Phases 6–8).
 >
 > Companion docs: [README.md](README.md) · [CURRENT_TOOLHEAD_SPEC.md](CURRENT_TOOLHEAD_SPEC.md) · [BUILD_LOG.md](BUILD_LOG.md) · [AD5M_MGN12_GANTRY_SPEC.md](docs/plans/AD5M_MGN12_GANTRY_SPEC.md) · [PRINT_AND_FIT.md](outputs/AD5M_MGN12_Gantry_R1/PRINT_AND_FIT.md)
 

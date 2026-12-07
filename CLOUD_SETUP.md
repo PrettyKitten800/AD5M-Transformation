@@ -1,4 +1,4 @@
-# The Moron Tridont Project — Cloud Setup
+# Top Percentage Rattata Mod (`TPR Mod`) — Cloud Setup
 
 Repository: https://github.com/PrettyKitten800/AD5M-Transformation (existing public repository).
 
