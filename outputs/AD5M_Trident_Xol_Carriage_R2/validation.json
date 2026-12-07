@@ -1,0 +1,172 @@
+{
+  "revision": "AD5M_Trident_Xol_Carriage_R2",
+  "elapsed_s": 80.32,
+  "datums_mm": {
+    "Y_XOL_FRONT": -16.6,
+    "Y_EDDY_FACE": -18.2,
+    "Y_MOUNT_FRONT": -22.0,
+    "Z_NOZ": 309.59,
+    "Z_EDDY_BOT_NOM": 312.09,
+    "Z_EDDY_HOLE_NOM": 334.97999999999996,
+    "EAR_X": 15.0,
+    "EAR_Z": 336.5,
+    "eddy_x_offset": 0.0,
+    "eddy_y_offset_approx": 21.45,
+    "eddy_rear_ymax": 0.1
+  },
+  "parts": {
+    "Xol_Carriage_BackwardsEddy_R2": {
+      "valid": true,
+      "main_solids": 1,
+      "print_comp_solids": 2,
+      "volume_mm3": 20883.45,
+      "print_bbox": {
+        "x": [
+          -25.03,
+          25.03
+        ],
+        "y": [
+          -28.649,
+          36.831
+        ],
+        "z": [
+          -0.0,
+          22.0
+        ]
+      }
+    },
+    "Xol_Backwards_Eddy_Mount_R2": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1227.34,
+      "print_bbox": {
+        "x": [
+          -19.2,
+          19.2
+        ],
+        "y": [
+          -5.951,
+          6.049
+        ],
+        "z": [
+          0.0,
+          5.4
+        ]
+      }
+    }
+  },
+  "collisions": {
+    "Xol_Carriage_R2__vs__Eddy_Mount_R2": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.0
+    },
+    "Xol_Carriage_R2__vs__Ref_BTT_Eddy_Duo_Cased_Nom": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.327
+    },
+    "Xol_Carriage_R2__vs__Ref_BTT_Eddy_Duo_Cased_Lo15": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.327
+    },
+    "Xol_Carriage_R2__vs__Ref_BTT_Eddy_Duo_Cased_Hi35": {
+      "overlap_mm3": 2.4057,
+      "min_dist_mm": 0.0
+    },
+    "Xol_Carriage_R2__vs__Ref_Eddy_CAN_Plug": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.3
+    },
+    "Xol_Carriage_R2__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.0
+    },
+    "Xol_Carriage_R2__vs__Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.4
+    },
+    "Eddy_Mount_R2__vs__Ref_BTT_Eddy_Duo_Cased_Nom": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.0
+    },
+    "Eddy_Mount_R2__vs__A4T_Cowling": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 2.3
+    },
+    "Eddy_Mount_R2__vs__A4T_HE_Duct": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 16.599
+    },
+    "Eddy_Mount_R2__vs__Ref_Bambu_X1C_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.9
+    },
+    "Eddy_Mount_R2__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 10.603
+    },
+    "Ref_BTT_Eddy_Duo_Cased_Nom__vs__A4T_Cowling": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.1
+    },
+    "Ref_BTT_Eddy_Duo_Cased_Nom__vs__Ref_Bambu_X1C_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.7
+    },
+    "Ref_BTT_Eddy_Duo_Cased_Nom__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.331
+    },
+    "Ref_Eddy_CAN_Plug__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 5.9
+    },
+    "Ref_Eddy_CAN_Plug__vs__A4T_Cowling": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 5.4
+    }
+  },
+  "stl_checks": {
+    "Xol_Carriage_BackwardsEddy_PrintPose_R2.stl": {
+      "facets": 39184,
+      "bodies": 14,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 22477.38,
+      "z_min": -0.0,
+      "z_max": 22.0,
+      "dims_mm": [
+        50.06,
+        65.48,
+        22.0
+      ]
+    },
+    "Xol_Carriage_BackwardsEddy_NoSupports_PrintPose_R2.stl": {
+      "facets": 34516,
+      "bodies": 13,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 20884.32,
+      "z_min": -0.0,
+      "z_max": 22.0,
+      "dims_mm": [
+        45.26,
+        65.08,
+        22.0
+      ]
+    },
+    "Xol_Backwards_Eddy_Mount_PrintPose_R2.stl": {
+      "facets": 13596,
+      "bodies": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 1227.54,
+      "z_min": 0.0,
+      "z_max": 5.4,
+      "dims_mm": [
+        38.4,
+        12.0,
+        5.4
+      ]
+    }
+  }
+}
