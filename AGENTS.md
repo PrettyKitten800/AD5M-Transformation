@@ -39,3 +39,10 @@ This repository is accessed by multiple agent harnesses (including ChatGPT / Cod
 - **[klipper/2026-11-19-kalico/](klipper/2026-11-19-kalico/) — current:** Kalico `v2026.11.00-73-gfb4e09bc` + eddy-ng on the Intel host. Active 10-file closure (`forge-x-macros.cfg` renamed `tridont_macros.cfg`), `limited_corexy` kinematics, MPC hotend control, eddy-ng Eddy (`x_offset: 28.7`), sanitized systemd units and firmware provenance. Home-folder paths are written as `/home/<user>`.
 - **[klipper/2026-11-19/](klipper/2026-11-19/) — mainline Klipper, superseded the same evening by the Kalico snapshot; its slicer presets are still current:** Live 10-file active config closure (`extruder.cfg` updated for Orbiter v2.5 + LDO: `rotation_distance: 4.69`, `120 mm/s` / `3000 mm/s²` E limits, `0.85` run_current; `printer-behavior.cfg` & `forge-x-macros.cfg` updated with timed bed `PREHEAT` / `CANCEL_PREHEAT` macros and `_PRINTER_IDLE` / `START_PRINT` integration) plus `config/slicer-presets/Moron_Tridont_04_Corrected.orca_printer` (dialed-in Sunlu ABS baseline: `260 °C / 100 °C / 20 mm³/s / PA 0.02`, 4 ABS process profiles).
 - **[klipper/2026-11-17/](klipper/2026-11-17/):** Baseline installed configuration/calibration, [host services/configs](klipper/2026-11-17/host/), and [Intel host migration handoff](klipper/2026-11-17/migration/). Both EBB42 and Eddy use CAN; Z→Y→X homing order; front Y minimum 12, rear Y maximum 220, purge Y15, Y SGTHRS 64, nozzle 0.4. Keep historical CAD designs and old config backups separate from the active include list in `MANIFEST.json`. A small Siraya ASA-GF first layer completed cleanly (`260/105 °C`); full-bed/long-print qualification remains separate.
+
+## Standing OrcaSlicer profile defaults (user-confirmed 2026-12-07)
+For all current and future Moron Tridont / `TPR Mod` OrcaSlicer profiles:
+- `enable_arc_fitting: "enabled"`
+- `slice_closing_radius: "0.01"`
+- `resolution: "0.005"`
+- `enable_prime_tower: "0"` (all process profiles) and `purge_in_prime_tower: "0"` (machine base profiles; prime tower disabled by default across all profiles/filaments).
