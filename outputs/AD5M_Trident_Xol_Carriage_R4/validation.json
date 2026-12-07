@@ -1,0 +1,152 @@
+{
+  "revision": "AD5M_Trident_Xol_Carriage_R4",
+  "elapsed_s": 81.68,
+  "datums_mm": {
+    "Z_SHELF": 333.87,
+    "Z_BOT": 326.87,
+    "Z_STEM_TOP": 340.5,
+    "Y_WING_FRONT": -7.85,
+    "Y_STEM_FRONT_FACE2": -2.89,
+    "Y_BACK": 2.8,
+    "eddy_x_offset": 0.0,
+    "eddy_y_offset_approx": 21.45,
+    "eddy_rear_ymax": 0.1
+  },
+  "parts": {
+    "Xol_Carriage_BackwardsEddy_R4": {
+      "valid": false,
+      "main_solids": 1,
+      "print_comp_solids": 2,
+      "volume_mm3": 21375.68
+    },
+    "Xol_Eddy_Mount_RearCased_R4": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2310.81,
+      "print_bbox": {
+        "x": [
+          -20.5,
+          20.5
+        ],
+        "y": [
+          -5.325,
+          5.325
+        ],
+        "z": [
+          0.0,
+          13.63
+        ]
+      }
+    }
+  },
+  "collisions": {
+    "Xol_Carriage_R4__vs__Rear_Eddy_Mount_R4": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.007
+    },
+    "Xol_Carriage_R4__vs__Ref_BTT_Eddy_Duo_Cased_Nom": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.327
+    },
+    "Xol_Carriage_R4__vs__Ref_BTT_Eddy_Duo_Cased_Lo15": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.327
+    },
+    "Xol_Carriage_R4__vs__Ref_Eddy_CAN_Plug": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.3
+    },
+    "Xol_Carriage_R4__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.0
+    },
+    "Xol_Carriage_R4__vs__Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.4
+    },
+    "Rear_Eddy_Mount_R4__vs__Ref_BTT_Eddy_Duo_Cased_Nom": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.009
+    },
+    "Rear_Eddy_Mount_R4__vs__Ref_BTT_Eddy_Duo_Cased_Lo15": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.009
+    },
+    "Rear_Eddy_Mount_R4__vs__Ref_BTT_Eddy_Duo_Cased_Hi35": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.009
+    },
+    "Rear_Eddy_Mount_R4__vs__A4T_Cowling": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 8.75
+    },
+    "Rear_Eddy_Mount_R4__vs__Ref_Bambu_X1C_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 15.05
+    },
+    "Rear_Eddy_Mount_R4__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.73
+    },
+    "Rear_Eddy_Mount_R4__vs__Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 12.23
+    },
+    "Ref_BTT_Eddy_Duo_Cased_Nom__vs__A4T_Cowling": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.1
+    },
+    "Ref_BTT_Eddy_Duo_Cased_Nom__vs__Ref_Bambu_X1C_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 4.7
+    },
+    "Ref_BTT_Eddy_Duo_Cased_Nom__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.331
+    }
+  },
+  "stl_checks": {
+    "Xol_Carriage_BackwardsEddy_PrintPose_R4.stl": {
+      "facets": 42108,
+      "bodies": 14,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 22969.48,
+      "z_min": -0.0,
+      "z_max": 22.0,
+      "dims_mm": [
+        50.06,
+        65.48,
+        22.0
+      ]
+    },
+    "Xol_Carriage_BackwardsEddy_NoSupports_PrintPose_R4.stl": {
+      "facets": 37440,
+      "bodies": 13,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 21376.41,
+      "z_min": -0.0,
+      "z_max": 22.0,
+      "dims_mm": [
+        45.26,
+        65.08,
+        22.0
+      ]
+    },
+    "Xol_Eddy_Mount_RearCased_PrintPose_R4.stl": {
+      "facets": 4824,
+      "bodies": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 2311.14,
+      "z_min": 0.0,
+      "z_max": 13.63,
+      "dims_mm": [
+        41.0,
+        10.65,
+        13.63
+      ]
+    }
+  }
+}
