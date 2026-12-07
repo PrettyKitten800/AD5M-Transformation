@@ -1,0 +1,85 @@
+{
+  "revision": "AD5M_Chariot_DownDraft_R9",
+  "generated_at": "2026-12-07T11:42:26",
+  "description": "Monolithic DD_Bambu_TZ20_Mount_R8 + rigid right-side (+X) 4-standoff EBB42 V1.2.1 box-truss tower",
+  "brep_valid": true,
+  "brep_solids": 1,
+  "brep_volume_mm3": 34834.07,
+  "print_pose": "Upright on trunk bottom face (Z_asm=348.55 -> Z=0.000); use tree/snug supports under top flange (Z=33.1) and rear EBB42 beam (Z=39.1)",
+  "stl_file": "DD_Bambu_TZ20_EBB42_Side_Mount_R9.stl",
+  "stl_facets": 14158,
+  "stl_is_solid_freecad": true,
+  "stl_size_mm": [
+    51.13,
+    67.01,
+    79.95
+  ],
+  "ebb42_pose": {
+    "side": "+X (right side looking from front)",
+    "facing": "+X outward (CAN/USB top-rear, HE0/Fans bottom)",
+    "x_pcb_back_mm": 25.35,
+    "x_max_connector_mm": 36.69,
+    "y_bounds_mm": [
+      -29.54,
+      10.5
+    ],
+    "z_bounds_mm": [
+      388.94,
+      430.35
+    ],
+    "thumbscrew_gap_y_mm": 3.05,
+    "rear_pin_gap_x_mm": 0.49,
+    "standoffs_yz_mm": [
+      [
+        -25.0,
+        393.5
+      ],
+      [
+        6.0,
+        393.5
+      ],
+      [
+        -25.0,
+        424.5
+      ],
+      [
+        6.0,
+        424.5
+      ]
+    ]
+  },
+  "collisions_mm3": {
+    "R9_vs_Ref_BTT_EBB42": 0.0,
+    "R9_vs_Ref_Orbiter_v25": 287.4648,
+    "R9_vs_DD_4010_Fan_Mount_Left_R3": 0.0,
+    "R9_vs_DD_4010_Fan_Mount_Right_R3": 0.0,
+    "R9_vs_DD_4010_Front_Mount_Low_R3": 0.7445,
+    "R9_vs_Chariot_Main_Carriage": 0.0484,
+    "R9_vs_Chariot_Front_Plate": 0.0,
+    "R9_vs_Chariot_Rail_Clamp_04i": 0.0,
+    "R9_vs_Ref_2510_Axial_Fan": 0.0,
+    "R9_vs_Ref_Right_4010_Blower": 0.0,
+    "R9_vs_Ref_BTT_Eddy_Duo_Cased": 0.0,
+    "R9_vs_Ref_Bambu_0deg": 0.0,
+    "EBB42_vs_Ref_Orbiter_v25": 0.0,
+    "EBB42_vs_Chariot_Main_Carriage": 0.0,
+    "EBB42_vs_Chariot_Rail_Clamp_04i": 0.0,
+    "EBB42_vs_DD_4010_Fan_Mount_Right_R3": 0.0,
+    "R9_tower_Z_gt_387.68_vs_Ref_Orbiter_v25": 0.0
+  },
+  "trimesh": {
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "body_count": 1,
+    "volume_mm3": 34840.33,
+    "z_bounds_mm": [
+      0.0,
+      79.95
+    ]
+  },
+  "collision_notes": {
+    "R9_vs_Ref_Orbiter_v25": "287.46 mm^3 is exclusively below Z=387.667 where the R2 FCStd reference Orbiter base sits 0.40 mm recessed into stock DD_Blank_Hotend_Mount; R9 EBB42 tower (Z>387.68) vs Orbiter is 0.0000 mm^3.",
+    "R9_vs_DD_4010_Front_Mount_Low_R3": "0.7445 mm^3 is Voron original faceplate lip interlock carried over from R3/R8.",
+    "R9_vs_Chariot_Main_Carriage": "0.0484 mm^3 is a 0.0004 mm coplanar touch along Y=-12.600 on Voron stock rear ear mating face (zero collision from R9 tower)."
+  }
+}
