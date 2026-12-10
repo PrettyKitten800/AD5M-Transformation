@@ -13,7 +13,7 @@
 | **Printer Base** | FlashForge Adventurer 5M (AD5M) | 1 | Installed | Stock | Steel frame/enclosure, `24 V` A-350GF-24-CX (`350 W`) PSU, triple-Z belted bed, `~250 W` DC bed |
 | **Host Computer** | Intel Linux PC ("CurbyServer") | 1 | Installed | On hand | Runs Kalico `v2026.11.00-73` + `eddy-ng` + Mainsail (`:80`) / Fluidd (`:8080`) |
 | **Display** | BTT HDMI5 Touchscreen | 1 | Installed | — | Connected to CurbyServer |
-| **Mainboard** | BTT Octopus Pro V1.1 (`STM32H723ZET6`) | 1 | Installed | — | USB-to-CAN bridge (`can0` 1 Mbps); bed wired direct to `BED-OUT` (`PA1`, `max_power 0.93`) |
+| **Mainboard** | BTT Octopus Pro V1.1 (`STM32H723ZET6`) | 1 | Installed | — | USB-to-CAN bridge (`can0` 1 Mbps); `HE0` (`PA0`) drives external bed MOSFET (`BED-OUT`/`PA1` unused) |
 | **Stepper Drivers** | BTT TMC2209 V1.3 | 4 | `3` installed + `1` spare | — | Sensorless XY homing (`SGTHRS 64`) + Z |
 | **Toolboard** | BTT EBB42 V1.2.1 (`STM32G0B1`, CAN) | 1 | Installed | — | CAN MCU `head`, built-in ADXL345 |
 | **Bed Probe** | BTT Eddy Duo (`LDC1612`, CAN) | 1 | Installed | — | CAN MCU `eddy`, `eddy-ng` tap + rapid scan (`R4` adjustable side mount, `x_offset 28.7`) |
@@ -22,7 +22,8 @@
 | **Hotend Heater / Thermistor (Upgrade)** | **AJOYIB `24 V 60 W` Ceramic Heater + `100K B25/50=3950K ±1%` Thermistor + Clip** (Bambu Lab X1/X1C compatible) | 1 set | Ordered | *(link pending)* | Heater rated `24 V / 60 W` up to `350 °C`; thermistor `-30 °C..300 °C`. **Kalico note:** keep `Generic 3950`, change `[extruder]` `heater_power: 48 -> 60`, re-run `MPC_CALIBRATE` |
 | **Hotend Fan** | Peerless `DF3010B24H` (`3010`, `24 V 0.09 A`) | 1 | Installed | — | Wired to `head:PA1` (`heater_fan`) |
 | **Part-Cooling Blower** | Stock HXH `HBB0524VD` (`24 V` 4-wire) | 1 | Installed | Stock | Wired to `head:PA0` |
-| **Backup MOSFET / Toolboard** | ReliaBot External Bed MOSFET V1.3 · BTT EBB36 V1.2.1 | 1 ea | On hand (spare) | — | Backup hardware not installed |
+| **External Bed MOSFET** | ReliaBot External Bed MOSFET V1.3 (`25 A`) | 1 | Installed | — | Installed 2026-12-10; control input on Octopus `HE0` (`PA0`), `max_power: 1.0`, PID tuned at `110 °C` |
+| **Backup Toolboard** | BTT EBB36 V1.2.1 | 1 | On hand (spare) | — | Backup hardware not installed |
 
 ---
 

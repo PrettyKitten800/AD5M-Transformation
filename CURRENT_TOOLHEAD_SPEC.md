@@ -1,6 +1,6 @@
 # Top Percentage Rattata Mod (`TPR Mod`) — Current Toolhead Specification
 
-Updated November 20, 2026, from the user's confirmation of the installed hardware and the [2026-11-19 Kalico snapshot](klipper/2026-11-19-kalico/).
+Updated December 10, 2026, from the user's confirmation of the installed hardware, the [2026-11-19 Kalico snapshot](klipper/2026-11-19-kalico/), and the live `HE0` (`PA0`) external bed MOSFET commissioning on `CurbyServer`.
 
 This page records **what is physically on the printer now**. When hardware changes, edit the table below rather than appending dated sections. The design reasoning and per-revision notes from November 6–19 are kept in [`docs/history/TOOLHEAD_SPEC_JOURNAL_2026-11.md`](docs/history/TOOLHEAD_SPEC_JOURNAL_2026-11.md). Where the journal or any older handoff disagrees with this page, this page wins.
 
@@ -20,14 +20,14 @@ This page records **what is physically on the printer now**. When hardware chang
 | Probe mount | **Eddy Duo adjustable side mount `R4`**: [`outputs/Eddy_Duo_adjustable_side_mount_R4/`](outputs/Eddy_Duo_adjustable_side_mount_R4/). Board rotated 180° (long end toward the nozzle) on 2026-11-11, which moved the coil from 44 to 35 mm right of the old nozzle; the 2026-11-18 nozzle shift made it 28.7 mm. | User, 2026-11-20; `eddy-duo.cfg` history |
 | Firmware | **Kalico** `v2026.11.00-73-gfb4e09bc` + **eddy-ng** `v0.1-188-ga09ec8e` on all three MCUs; `limited_corexy` kinematics; replaced mainline Klipper `0cee841e3` on 2026-11-19 | [`klipper/2026-11-19-kalico/`](klipper/2026-11-19-kalico/) |
 | Host | **Intel Linux PC** (`CurbyServer`); the Raspberry Pi 5 is retired | User, 2026-11-20 |
-| Bed heater | **Wired directly to the Octopus Pro BED-OUT output (`PA1`)** (user-confirmed 2026-11-20). PID control with `max_power: 0.93`, set so bed current stays under 10 A at full output. The external ReliaBot MOSFET from the R5 wiring plan (`HE0`/`PA0`) is not installed. Bed thermistor on `TB` (`PF3`). | User, 2026-11-20; `config/bed-heater-check.cfg` |
+| Bed heater | **External 25 A ReliaBot MOSFET controlled by Octopus Pro `HE0` (`PA0`)** (installed and tested 2026-12-10; supersedes direct `BED-OUT`/`PA1` wiring). PID control tuned at `110 °C` (`Kp 71.228`, `Ki 1.153`, `Kd 1099.580`) with `max_power: 1.0`, `max_temp: 120`. Bed thermistor remains on `TB` (`PF3`). `BED-OUT`/`BED-POWER` unused. | User & live Kalico `PID_CALIBRATE`, 2026-12-10; live `bed-heater-check.cfg` |
 | Slicer | OrcaSlicer bundle `Moron_Tridont_04_Corrected.orca_printer` (Sunlu ABS 260 °C / 100 °C, 20 mm³/s, PA 0.02) | [`klipper/2026-11-19/config/slicer-presets/`](klipper/2026-11-19/config/slicer-presets/) |
 
 All `config/` paths above are inside [`klipper/2026-11-19-kalico/`](klipper/2026-11-19-kalico/).
 
 ## Not yet recorded
 
-- **Bed current:** not measured. Octopus Pro BED-OUT is rated 10 A continuous, 12 A maximum (user, 2026-11-20). The 93% cap limits *average* current; during each PWM pulse the full on-current flows, and heating in the board's MOSFET, fuse and connector follows RMS current, which at 93% duty is about 3.7% above the average. Example: a bed drawing 10.75 A when on averages 10.0 A at 93% but runs about 10.4 A RMS. To hold RMS at or under 10 A, `max_power` ≤ (10 ÷ on-current)². Get the on-current by measuring the bed's cold resistance (power off, meter across the bed leads): on-current = supply voltage ÷ resistance. Full duty only lasts through heat-up; at a held temperature the PID duty is lower.
+- **Bed current:** exact cold resistance is still unmeasured, though moving bed load off Octopus Pro `BED-OUT` (10 A continuous / 12 A max) onto the external 25 A ReliaBot MOSFET (`HE0`/`PA0`) removes the board-channel current limit and allows `max_power: 1.0`. The stock `A-350GF-24-CX` PSU (`24 V / 14.6 A / 350 W`) remains the system-level power ceiling if a cold bed and hotend are ramped simultaneously.
 - **EBB42 bracket on `R8`:** the `R8` CAD was checked against the EBB42 `R7` short-bridge reference, but which bracket is physically mounted is not recorded.
 - **Hotend geometry in CAD:** every clearance check from `R1` to `R8` used the original Bambu X1/P1 hotend STEP in [`reference/Bambu_X1_hotend_CAD/`](reference/Bambu_X1_hotend_CAD/). No TZ 2.0 clone model is in the repository, so treat hotend clearances as nominal.
 

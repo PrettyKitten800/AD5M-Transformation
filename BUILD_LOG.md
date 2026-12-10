@@ -47,7 +47,7 @@
 | **Firmware** | **Kalico** `v2026.11.00-73-gfb4e09bc` + **eddy-ng** `v0.1-188-ga09ec8e` (from mainline Klipper on 2026-11-19) |
 | **Toolhead** | BambuMod × Orbiter v2.5 housing **R8**, fan shroud **R4**, Orbiter v2.5 + LDO 36STH20, TZ 2.0 clone hotend (nozzle 6.335 mm right of centre), Eddy Duo on side mount **R4** |
 | **Materials qualified** | Sunlu ABS (tuned profile), Siraya ASA-GF (first layer only), PETG (test cube) |
-| **Biggest open questions** | Bed on-current unmeasured (BED-OUT at its 10 A rating); which EBB42 bracket is mounted |
+| **Biggest open questions** | Which EBB42 bracket is mounted; exact bed cold resistance for PSU load budget (BED-OUT limit resolved by external MOSFET) |
 | **Next milestone** | Full-bed and long-print qualification on Kalico, then the XY linear-rail gantry |
 
 ---
@@ -86,7 +86,7 @@ Mirrors the table in [CURRENT_TOOLHEAD_SPEC.md](CURRENT_TOOLHEAD_SPEC.md); if th
 | Extruder | Orbiter v2.5 + LDO-36STH20-1004AHG | EBB42 driver | `rotation_distance 4.69`, verified by 50 mm test |
 | Hotend | TZ 2.0 clone (Bambu X1C-style mount), 0.4 mm nozzle | Heater `head:PB13`, thermistor `head:PA3` (Generic 3950) | Nozzle 6.335 mm right of toolhead centreline; MPC |
 | Hotend fan | 3010 (Peerless DF3010B24H, 24 V 0.09 A) | `head:PA1` (heater_fan) | |
-| Bed | Stock AD5M DC bed (~250 W at 24 V, unmeasured), PEI steel sheet | Heater **direct on BED-OUT `PA1`**, thermistor `PF3` | `max_power 0.93`; ReliaBot MOSFET plan not installed |
+| Bed | Stock AD5M DC bed (~250 W at 24 V, unmeasured), PEI steel sheet | External 25 A ReliaBot MOSFET via **`HE0` (`PA0`)**, thermistor `PF3` | `max_power 1.0`, PID tuned at `110 °C` (2026-12-10); `BED-OUT` unused |
 | PSU | A-350GF-24-CX, 24 V 14.6 A (≈350 W) | — | Not a Mean Well |
 | XY endstops | Sensorless (TMC StallGuard) | virtual endstops | Homing order Z → rear Y → right X |
 | Z endstop | Stock Z sensor | Octopus STOP2 `^PG10` | Final Z from Eddy tap |
@@ -133,7 +133,7 @@ Source: [klipper/2026-11-19-kalico/](klipper/2026-11-19-kalico/). Mainline value
 | Hotend control | Kalico **MPC**: `heater_power 48`, block heat capacity 8.828, sensor responsiveness 0.0882, ambient transfer 0.0975 |
 | Hotend (previous PID) | Kp 14.032 / Ki 6.682 / Kd 7.367 |
 | Hotend `max_temp` | 335 °C |
-| Bed control | PID Kp 68.159 / Ki 2.283 / Kd 508.638, `max_power 0.93`, `max_temp 120` |
+| Bed control | PID Kp 71.228 / Ki 1.153 / Kd 1099.580 (110 °C tune, 2026-12-10), `heater_pin: PA0`, `max_power 1.0`, `max_temp 120` |
 | Timed bed preheat | `PREHEAT TEMP= MINUTES=` (1–240 min), `CANCEL_PREHEAT`; idle timeout won't kill an active preheat |
 
 ### 3.4 Probe and mesh (eddy-ng)
@@ -274,6 +274,10 @@ Newest entries at the bottom. "Evidence" points to the repo file, Drive item or 
 - **Physically tested?** CAD only (75 interference checks = `0.0000 mm³`, 16/16 single-solid valid BREPs & watertight single-component STLs; untested physically).
 - **Evidence:** [AD5M_MGN12_GANTRY_SPEC.md](docs/plans/AD5M_MGN12_GANTRY_SPEC.md), [PRINT_AND_FIT.md](outputs/AD5M_MGN12_Gantry_R1/PRINT_AND_FIT.md), [build_gantry_r1.py](scripts/cad/gantry_r1/build_gantry_r1.py), [validation.json](outputs/AD5M_MGN12_Gantry_R1/validation.json)
 
+### 2026-12-10 — Bed rewired through external ReliaBot MOSFET on Octopus `HE0` (`PA0`) (✅)
+- **What changed:** Rewired bed heater load through the external 25 A ReliaBot MOSFET controlled by Octopus Pro `HE0` (`PA0`, per R5 plan in [HE0_revision.md](outputs/AD5M_HE0_wiring_R5/HE0_revision.md)), leaving `BED-OUT`/`PA1` unused. Updated live `bed-heater-check.cfg` on `CurbyServer` to `heater_pin: PA0` and `max_power: 1.0`.
+- **Physically tested?** Yes (Octopus-only bring-up while awaiting replacement EBB42): verified clean switch-on and shutoff at `35 °C`, then ran `PID_CALIBRATE HEATER=heater_bed TARGET=110` (`pid_Kp=71.228`, `pid_Ki=1.153`, `pid_Kd=1099.580`, Octopus MCU steady `~37–40 °C`), wrote the new PID constants into `bed-heater-check.cfg`, and restored full `printer.cfg`.
+
 ---
 
 ## 6. Print and test record
@@ -286,6 +290,7 @@ Newest entries at the bottom. "Evidence" points to the repo file, Drive item or 
 | before 11-19 | 50 mm extrusion test | — | — | Klipper | ✅ 50.0 mm measured | Confirms `rotation_distance 4.69` |
 | 2026-11-19 | Sunlu ABS temp test and tuning | Sunlu ABS | 260 / 100 °C | Klipper | ✅ Profile saved | 20 mm³/s, PA 0.02, flow 0.95 |
 | 2026-11-19 | `LINE_PURGE VALIDATE_ONLY=1` | — | — | Kalico | ✅ | Purge macro fix |
+| 2026-12-10 | External bed MOSFET (`HE0`/`PA0`) + `PID_CALIBRATE TARGET=110` | — | — / 110 °C | Kalico | ✅ | `max_power 1.0`; `Kp 71.228 / Ki 1.153 / Kd 1099.580` saved to live `bed-heater-check.cfg` |
 | *next* | Full-bed first layer | ABS | 260 / 100 °C | Kalico | | Checks mesh to X 210 |
 | *next* | Long print (≥ 4 h) | ABS / ASA | | Kalico | | Thermal soak, CAN stability, MPC, BED-OUT temperature |
 | *next* | Dimensional cube / shrink check | ABS | | Kalico | | Validates 99.4 % shrink |
@@ -311,7 +316,7 @@ Costs are left blank for you to fill in.
 | BTT EBB42 V1.2.1 CAN | 1 | Installed | | |
 | BTT EBB36 V1.2.1 (no MAX31865) | 1 | Spare | | Superseded |
 | BTT Eddy Duo | 1 | Installed | | CAN |
-| ReliaBot external bed MOSFET V1.3 | 1 | On hand, not installed | | Option if bed current is too close to 10 A |
+| ReliaBot external bed MOSFET V1.3 | 1 | Installed | | Added 2026-12-10; controlled via Octopus `HE0` (`PA0`), `max_power 1.0` |
 | Orbiter v2.5 + LDO-36STH20-1004AHG | 1 | Installed | | |
 | TZ 2.0 clone hotend (X1C-style), 0.4 mm | 1 | Installed | | Upgrade ordered: AJOYIB `24 V 60 W` ceramic heater + `100K B3950` thermistor + clip (`MPC_CALIBRATE` after swap) |
 | Bambu X1C hotend | 1 | Removed | | Earlier records called the hotend X1C |
@@ -359,7 +364,7 @@ Costs are left blank for you to fill in.
 
 | # | Issue | Why it matters | Suggested action |
 |---|---|---|---|
-| 8.1 | **Bed on-current not measured.** The bed is on BED-OUT (10 A continuous, 12 A max) with `max_power 0.93`. The cap limits average current; RMS at 93 % duty is about 3.7 % above average. | Board MOSFET, fuse and connector heat with RMS current. | Power off, measure the bed's cold resistance, compute on-current = 24 V ÷ R, and set `max_power ≤ (10 ÷ on-current)²`. Details in [CURRENT_TOOLHEAD_SPEC.md](CURRENT_TOOLHEAD_SPEC.md). |
+| 8.1 | **Resolved (2026-12-10):** Bed load moved off Octopus `BED-OUT` onto the external 25 A ReliaBot MOSFET (`HE0`/`PA0`, `max_power: 1.0`, PID tuned at `110 °C`). Exact cold bed resistance is still unmeasured. | Removes onboard `BED-OUT` 10 A thermal concern; exact resistance is still helpful for PSU budget checks. | Optional: measure cold bed resistance across disconnected leads when convenient. |
 | 8.2 | **EBB42 bracket on R8 not recorded.** | Needed to reproduce the toolhead. | Note which bracket and revision is mounted. |
 | 8.3 | **`Toolhead_layout_R2.FCStd` only on the workstation.** It embeds a part-cooling duct of unknown origin, so it isn't in the public repo; 23 MB is also over the Drive connector's upload limit. | Lost if the workstation copy goes. | Identify the duct's source/license, then commit it or upload it to Drive `CAD references` by hand. |
 | 8.4 | **No TZ 2.0 clone CAD.** All R1–R8 clearance checks used the original Bambu X1/P1 hotend STEP. | Hotend clearances are nominal. | Model or measure the clone. |
