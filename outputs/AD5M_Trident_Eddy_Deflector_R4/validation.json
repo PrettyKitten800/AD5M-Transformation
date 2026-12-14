@@ -1,0 +1,150 @@
+{
+  "part": "Eddy_Duo_Air_Deflector_R4",
+  "target_assembly": "AD5M_Trident_Xol_Carriage_R4 (A4T + Xol_Carriage_R4 + Xol_Eddy_Mount_RearCased_R4 + Backwards Cased Eddy Duo)",
+  "elapsed_s": 13.71,
+  "print_orientation": "Upright on flat bottom seal Z_BOT=312.50 -> Z_print=0.0 (100% support-free, zero breakaway cage)",
+  "cad_valid": true,
+  "solids": 1,
+  "cad_volume_mm3": 1452.539,
+  "stl_print_pose": "Eddy_Duo_Air_Deflector_R4_PrintPose.stl",
+  "stl_is_solid": true,
+  "stl_has_non_manifolds": false,
+  "stl_facets": 12264,
+  "stl_volume_mm3": 1452.518,
+  "stl_volume_delta_pct": 0.0014,
+  "print_bed_contact_area_mm2": 42.61,
+  "assembly_bbox_mm": {
+    "x": [
+      -12.0,
+      12.0
+    ],
+    "y": [
+      -21.241,
+      -17.2
+    ],
+    "z": [
+      312.5,
+      347.5
+    ]
+  },
+  "print_pose_bbox_mm": {
+    "x": [
+      0.0,
+      24.0
+    ],
+    "y": [
+      0.0,
+      4.041
+    ],
+    "z": [
+      0.0,
+      35.0
+    ]
+  },
+  "thermal_design_mm": {
+    "eddy_front_face_y": -18.2,
+    "chevron_nose_front_y": -21.25,
+    "chevron_nose_air_gap_mm": 1.4,
+    "chevron_edge_air_gap_at_eddy_corner_mm": 0.48,
+    "side_cheek_rear_y": -17.2,
+    "side_cheek_wrap_past_eddy_front_mm": 1.0,
+    "bottom_seal_height_mm": 1.8,
+    "eddy_contact_area_mm2": 97.97,
+    "eddy_front_total_area_mm2": 520.7,
+    "air_gapped_fraction_pct": 81.2,
+    "nozzle_clearance_at_nom_z_mm": 2.91
+  },
+  "fasteners_mm": {
+    "bolt_centers_x": [
+      -5.25,
+      5.25
+    ],
+    "bolt_center_z": 334.982,
+    "cb_seat_y": -19.4,
+    "clamping_wall_mm": 1.2,
+    "bhcs_head_front_y": -21.05,
+    "bhcs_heatsink_clearance_mm": 1.85,
+    "shcs_heatsink_clearance_mm": 0.5,
+    "recommended_bolts": "2x M3x22 BHCS (ideal: 100% nut, 0.20 mm inside bracket rear) or 2x M3x25 BHCS + 0.5 mm M3 washer (0.30 mm inside carriage rear); existing M3x20 BHCS engages 0.95 mm of DIN 562 nut for dry-fit testing"
+  },
+  "nominal_collisions": {
+    "BTT_Eddy_Duo_Cased_Backwards": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.0
+    },
+    "Ref_Bambu_TZ20_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 1.8999
+    },
+    "A4T_Cowling_M3x45": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 1.15
+    },
+    "A4T_HE_Duct_Bambu": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 17.3588
+    },
+    "Xol_Carriage_R4": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.6
+    },
+    "Xol_Eddy_Mount_RearCased_R4": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 9.35
+    },
+    "Ref_Eddy_CAN_Plug": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 1.6835
+    },
+    "Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 10.2
+    },
+    "Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 16.1989
+    }
+  },
+  "slot_travel_checks": {
+    "dz_-2.48mm": {
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_min_dist_mm": 0.6,
+      "A4T_Cowling_overlap_mm3": 0.0,
+      "A4T_Cowling_min_dist_mm": 1.15,
+      "Hotend_overlap_mm3": 0.0,
+      "Hotend_min_dist_mm": 1.8999,
+      "Mount_R4_overlap_mm3": 0.0,
+      "CAN_Plug_overlap_mm3": 0.0
+    },
+    "dz_-1.00mm": {
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_min_dist_mm": 0.6,
+      "A4T_Cowling_overlap_mm3": 0.0,
+      "A4T_Cowling_min_dist_mm": 1.15,
+      "Hotend_overlap_mm3": 0.0,
+      "Hotend_min_dist_mm": 1.8999,
+      "Mount_R4_overlap_mm3": 0.0,
+      "CAN_Plug_overlap_mm3": 0.0
+    },
+    "dz_+1.00mm": {
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_min_dist_mm": 0.6,
+      "A4T_Cowling_overlap_mm3": 0.0,
+      "A4T_Cowling_min_dist_mm": 1.15,
+      "Hotend_overlap_mm3": 0.0,
+      "Hotend_min_dist_mm": 1.8999,
+      "Mount_R4_overlap_mm3": 0.0,
+      "CAN_Plug_overlap_mm3": 0.0
+    },
+    "dz_+2.52mm": {
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_min_dist_mm": 0.6,
+      "A4T_Cowling_overlap_mm3": 0.0,
+      "A4T_Cowling_min_dist_mm": 1.15,
+      "Hotend_overlap_mm3": 0.0,
+      "Hotend_min_dist_mm": 1.8999,
+      "Mount_R4_overlap_mm3": 0.0,
+      "CAN_Plug_overlap_mm3": 0.0
+    }
+  }
+}
