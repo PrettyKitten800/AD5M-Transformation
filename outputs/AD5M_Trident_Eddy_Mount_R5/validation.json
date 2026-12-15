@@ -1,0 +1,191 @@
+{
+  "part": "Xol_Eddy_Mount_ForwardsCased_R5",
+  "revision": "AD5M_Trident_Eddy_Mount_R5",
+  "target_assembly": "AD5M_Trident_Xol_Carriage_R4 (zero carriage reprint) + Flipped Forwards Cased BTT Eddy Duo",
+  "elapsed_s": 26.53,
+  "print_orientation": "Upright flat on Z_BOT=326.870 -> Z_print=0.000 (100% support-free)",
+  "cad_valid": true,
+  "solids": 1,
+  "cad_volume_mm3": 2507.313,
+  "stl_print_pose": "Xol_Eddy_Mount_ForwardsCased_PrintPose_R5.stl",
+  "stl_is_solid": true,
+  "stl_has_non_manifolds": false,
+  "stl_facets": 5176,
+  "stl_volume_mm3": 2507.53,
+  "stl_volume_delta_pct": 0.0087,
+  "print_bed_contact_area_mm2": 235.75,
+  "trimesh_error": "No module named 'trimesh'",
+  "assembly_bbox_mm": {
+    "x": [
+      -20.5,
+      20.5
+    ],
+    "y": [
+      -7.85,
+      2.39
+    ],
+    "z": [
+      326.87,
+      344.0
+    ]
+  },
+  "print_pose_bbox_mm": {
+    "x": [
+      0.0,
+      41.0
+    ],
+    "y": [
+      0.0,
+      10.24
+    ],
+    "z": [
+      0.0,
+      17.13
+    ]
+  },
+  "eddy_placement_mm": {
+    "orientation": "Forwards (coil pointing -Y under carriage, flat face rearward at +Y)",
+    "eddy_x_offset_mm": 0.0,
+    "eddy_y_offset_approx_mm": 39.55,
+    "eddy_y_span_mm": [
+      -0.601,
+      17.7
+    ],
+    "eddy_z_span_nom_mm": [
+      312.09,
+      345.882
+    ],
+    "eddy_face2_mate_y_mm": 2.399,
+    "bhcs_head_rear_y_mm": 19.35,
+    "protrusion_past_xol_rear_mm": 13.95,
+    "heatsink_gap_mm": 22.3,
+    "heater_block_gap_mm": 25.95,
+    "r4_heatsink_gap_mm": 4.7,
+    "heatsink_setback_gain_mm": 17.6
+  },
+  "fasteners_mm": {
+    "carriage_mount": "2x M3x8 or M3x10 SHCS up through #1/#3 counterbores (X=\u00b116.24, Y=-2.72) into Xol_Carriage_R4 M3x4.6x5.7 inserts",
+    "eddy_mount": "2x M3x20 BHCS (reuses R4 screws; M3x22/M3x25 also clear) entering from rear (+Y) into 2x captive DIN 562 M3 square nuts in front 45-deg dovetails",
+    "wing_rear_wall_behind_cb_mm": 2.01,
+    "stem_clamping_wall_mm": 2.55,
+    "full_nut_engagement_depth_mm": 19.66,
+    "slot_travel_mm": 5.0
+  },
+  "all_collisions_zero": true,
+  "nominal_collisions": {
+    "Mount_R5__vs__Xol_Carriage_R4": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.007
+    },
+    "Mount_R5__vs__BTT_Eddy_Duo_Cased_Forwards": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.009
+    },
+    "Mount_R5__vs__Ref_Eddy_CAN_Plug_Forwards": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 10.258
+    },
+    "Mount_R5__vs__Ref_Bambu_TZ20_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 15.05
+    },
+    "Mount_R5__vs__A4T_Cowling_M3x45": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 8.75
+    },
+    "Mount_R5__vs__A4T_HE_Duct_Bambu": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 30.75
+    },
+    "Mount_R5__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 1.23
+    },
+    "Mount_R5__vs__Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 8.73
+    },
+    "Eddy_Forwards_Nom__vs__Xol_Carriage_R4": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 0.646
+    },
+    "Eddy_Forwards_Nom__vs__Ref_Bambu_TZ20_Hotend": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 25.299
+    },
+    "Eddy_Forwards_Nom__vs__A4T_Cowling_M3x45": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 19.745
+    },
+    "Eddy_Forwards_Nom__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 2.806
+    },
+    "Eddy_Forwards_Nom__vs__Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 7.037
+    },
+    "CAN_Plug_Nom__vs__Xol_Carriage_R4": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 9.408
+    },
+    "CAN_Plug_Nom__vs__Ref_MGN12H_X_Block": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 9.4
+    },
+    "CAN_Plug_Nom__vs__Ref_MGN12_X_Rail": {
+      "overlap_mm3": 0.0,
+      "min_dist_mm": 6.4
+    }
+  },
+  "slot_travel_checks": {
+    "dz_-2.48mm": {
+      "eddy_z_bot_mm": 309.61,
+      "eddy_above_nozzle_mm": 0.02,
+      "Mount_R5_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "MGN12H_Block_overlap_mm3": 0.0,
+      "MGN12H_Block_min_dist_mm": 4.561,
+      "MGN12_Rail_overlap_mm3": 0.0,
+      "MGN12_Rail_min_dist_mm": 9.47,
+      "CAN_Plug_Rail_overlap_mm3": 0.0,
+      "CAN_Plug_Rail_min_dist_mm": 6.4
+    },
+    "dz_-1.00mm": {
+      "eddy_z_bot_mm": 311.09,
+      "eddy_above_nozzle_mm": 1.5,
+      "Mount_R5_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "MGN12H_Block_overlap_mm3": 0.0,
+      "MGN12H_Block_min_dist_mm": 3.513,
+      "MGN12_Rail_overlap_mm3": 0.0,
+      "MGN12_Rail_min_dist_mm": 8.014,
+      "CAN_Plug_Rail_overlap_mm3": 0.0,
+      "CAN_Plug_Rail_min_dist_mm": 6.4
+    },
+    "dz_+1.00mm": {
+      "eddy_z_bot_mm": 313.09,
+      "eddy_above_nozzle_mm": 3.5,
+      "Mount_R5_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "MGN12H_Block_overlap_mm3": 0.0,
+      "MGN12H_Block_min_dist_mm": 2.098,
+      "MGN12_Rail_overlap_mm3": 0.0,
+      "MGN12_Rail_min_dist_mm": 6.068,
+      "CAN_Plug_Rail_overlap_mm3": 0.0,
+      "CAN_Plug_Rail_min_dist_mm": 6.4
+    },
+    "dz_+2.52mm": {
+      "eddy_z_bot_mm": 314.61,
+      "eddy_above_nozzle_mm": 5.02,
+      "Mount_R5_overlap_mm3": 0.0,
+      "Xol_Carriage_R4_overlap_mm3": 0.0,
+      "MGN12H_Block_overlap_mm3": 0.0,
+      "MGN12H_Block_min_dist_mm": 1.025,
+      "MGN12_Rail_overlap_mm3": 0.0,
+      "MGN12_Rail_min_dist_mm": 4.623,
+      "CAN_Plug_Rail_overlap_mm3": 0.0,
+      "CAN_Plug_Rail_min_dist_mm": 6.4
+    }
+  }
+}
