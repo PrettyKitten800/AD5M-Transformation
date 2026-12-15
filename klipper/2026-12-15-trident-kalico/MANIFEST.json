@@ -1,0 +1,116 @@
+{
+  "snapshot_date": "2026-12-15-trident-kalico",
+  "created_at": "2026-12-15T16:27:32-05:00",
+  "source_host": "http://192.168.4.31",
+  "software": {
+    "klipper_host": {
+      "project": "Kalico",
+      "repo": "https://github.com/KalicoCrew/kalico.git",
+      "branch": "bleeding-edge-v2",
+      "commit": "fb4e09bc750b5a638ea873cb5211f95bd92efdac",
+      "describe": "v2026.11.00-73-gfb4e09bc",
+      "python": "3.13.5"
+    },
+    "eddy_ng": {
+      "repo": "https://github.com/vvuk/eddy-ng.git",
+      "branch": "main",
+      "commit": "a09ec8e31b22b80ad31d634a0549a479402be42c",
+      "describe": "v0.1-188-ga09ec8e"
+    }
+  },
+  "active_config_files": [
+    "config/printer.cfg",
+    "config/mainsail.cfg",
+    "config/bed-heater-check.cfg",
+    "config/motion-check.cfg",
+    "config/extruder.cfg",
+    "config/calibration.cfg",
+    "config/eddy-duo.cfg",
+    "config/eddy-macros.cfg",
+    "config/tridont_macros.cfg",
+    "config/printer-behavior.cfg"
+  ],
+  "custom_plugins": [
+    "config/cross_scan_mesh.py",
+    "config/stall_measure.py"
+  ],
+  "files": {
+    "README.md": {
+      "sha256": "c12833112564b687db8b49505e9391435d03c57f0d6977376d5a497d41e3385d",
+      "bytes": 5470
+    },
+    "config/bed-heater-check.cfg": {
+      "sha256": "b3f4654e53b24573bfeeb9268fd99778b44c038d70a2e64caa74f828a782af3c",
+      "bytes": 358
+    },
+    "config/calibration.cfg": {
+      "sha256": "7ac14970d99db078f0594cb1abf4326ababe39129a44800ad3641981a5bc37fd",
+      "bytes": 2015
+    },
+    "config/cross_scan_mesh.py": {
+      "sha256": "c6be428d2e45c844463f78c66c006053c19e159d2d75f7f022240f75257e49e2",
+      "bytes": 9266
+    },
+    "config/eddy-duo.cfg": {
+      "sha256": "c6380657abe7d3ae663f25327647c971c7dc5469a36651afecf24376da53e00c",
+      "bytes": 586
+    },
+    "config/eddy-macros.cfg": {
+      "sha256": "7e890e74b7cbd1c42c7ab54fc0c3777af59e9bffc3e127ea86aae25c8def48dd",
+      "bytes": 7185
+    },
+    "config/extruder.cfg": {
+      "sha256": "475b0f728262614605575eabf65ca95770e491bbbe90eff3a551218c9eb185f8",
+      "bytes": 1321
+    },
+    "config/mainsail.cfg": {
+      "sha256": "29d4c97b099e481c25c0a875b3f0696850a6aafa67775aee8d05e8682352ffb4",
+      "bytes": 16493
+    },
+    "config/motion-check.cfg": {
+      "sha256": "cdeeb538ca553a3aa5e13ed65334be248a17e071a14e066637dadc9bf462cccf",
+      "bytes": 7521
+    },
+    "config/printer-behavior.cfg": {
+      "sha256": "d254dc9d823b8e6c366e2af5cccd44114cddc0c2724c1d559b2e12a0ca65effb",
+      "bytes": 21155
+    },
+    "config/printer.cfg": {
+      "sha256": "f448cd3f921957358d7850e923c5fe280c3e438fabad75f3790cc80e9e1cbc51",
+      "bytes": 4131
+    },
+    "config/stall_measure.py": {
+      "sha256": "6e72b2f1b4a681b630f80ee79224b19f79f6aae212d31a17acd8b19f1007aa71",
+      "bytes": 5245
+    },
+    "config/tridont_macros.cfg": {
+      "sha256": "f8a1890a3621135f6bce920e21aa6dfe2f71853dbb2e610d582586effb4e0520",
+      "bytes": 34638
+    },
+    "firmware-build-configs/README.md": {
+      "sha256": "0ec59385f92aab5a914b22d9a3c0304eab03646d0cfbb0a20a33a90291d068b6",
+      "bytes": 2998
+    },
+    "host/ad5m-camera.service": {
+      "sha256": "98b659f283bc20b9e3da5a17010b921a2dce8ed3f3f13175aa56a185a74afba6",
+      "bytes": 398
+    },
+    "host/can0.service": {
+      "sha256": "53b57579dae8fcb6910a350a75ebb95c5e69d753e331046dc5a28bd08ab48814",
+      "bytes": 400
+    },
+    "host/klipper.service": {
+      "sha256": "6b0f388031bfcdbd73c1b364e223271926a4f8f082ac861c450ccb8dc05bfdf0",
+      "bytes": 413
+    }
+  },
+  "sanitized": {
+    "note": "Home-folder paths replaced with /home/<user> and User=<user> for the public repository; hashes were computed after sanitization.",
+    "files": [
+      "README.md",
+      "firmware-build-configs/README.md",
+      "host/ad5m-camera.service",
+      "host/klipper.service"
+    ]
+  }
+}

@@ -12,7 +12,7 @@
 | **Local workstation** | `C:\Users\PK800\Documents\3D Printing\1 - The Moron Tridont Project\` holding `AD5M-Transformation\` (this repo), `Google Drive mirror\` and `Archive\` |
 | **Printer host** | CurbyServer (Intel Linux PC), `http://192.168.4.31` (Mainsail :80, Fluidd :8080) |
 | **Log started** | 2026-11-20 (earlier entries reconstructed from repo history, handoffs, snapshots and the local working copy) |
-| **Last updated** | 2026-11-25 |
+| **Last updated** | 2026-12-15 |
 
 **Authoritative order:** [CURRENT_TOOLHEAD_SPEC.md](CURRENT_TOOLHEAD_SPEC.md) and [AGENTS.md](AGENTS.md) → newest `klipper/` snapshot → this log. Everything in [docs/history/](docs/history/) is superseded history.
 
@@ -37,18 +37,18 @@
 
 ## 1. Status at a glance
 
-*As of 2026-11-20.*
+*As of 2026-12-15.*
 
 | Area | State |
 |---|---|
-| **Overall phase** | Phase 3 (toolhead) on the stock AD5M chassis. The printer prints. |
-| **Electronics** | Octopus Pro V1.1 H723 (USB-to-CAN bridge) + EBB42 V1.2.1 (CAN) + Eddy Duo (CAN): commissioned |
-| **Host** | Intel Linux PC (CurbyServer); Raspberry Pi 5 retired |
-| **Firmware** | **Kalico** `v2026.11.00-73-gfb4e09bc` + **eddy-ng** `v0.1-188-ga09ec8e` (from mainline Klipper on 2026-11-19) |
-| **Toolhead** | BambuMod × Orbiter v2.5 housing **R8**, fan shroud **R4**, Orbiter v2.5 + LDO 36STH20, TZ 2.0 clone hotend (nozzle 6.335 mm right of centre), Eddy Duo on side mount **R4** |
-| **Materials qualified** | Sunlu ABS (tuned profile), Siraya ASA-GF (first layer only), PETG (test cube) |
-| **Biggest open questions** | Which EBB42 bracket is mounted; exact bed cold resistance for PSU load budget (BED-OUT limit resolved by external MOSFET) |
-| **Next milestone** | Full-bed and long-print qualification on Kalico, then the XY linear-rail gantry |
+| **Overall phase** | Phase 5 (`AD5M_VoronTrident_Gantry_R1` + `A4T` / `Xol_Carriage_R4` / `AD5M_Trident_Eddy_Mount_R5`) commissioned on the AD5M frame. The printer prints. |
+| **Electronics** | Octopus Pro V1.1 H723 (USB-to-CAN bridge, `stepper_z` on `MOTOR0`, external 25 A bed MOSFET on `HE0`/`PA0`) + rigid-mounted EBB36 V1.2.1 (CAN, installed 2026-12-13) + Eddy Duo (CAN): commissioned |
+| **Host** | Intel Linux PC (`CurbyServer`); Raspberry Pi 5 retired |
+| **Firmware** | **Kalico** `v2026.11.00-73-gfb4e09bc` + **eddy-ng** `v0.1-188-ga09ec8e` (+ `cross_scan_mesh.py`, `stall_measure.py`) |
+| **Toolhead** | `A4T` + `Xol_Carriage_R4` + `AD5M_Trident_Eddy_Mount_R5` (`y_offset: 35.0`, `tap_speed: 4.0`, `tap_threshold: 411`, `DC 15`), Orbiter v2.5 + LDO 36STH20, centered TZ 2.0 clone hotend (MPC), twin `24 V 4010` blowers |
+| **Travel & Homing** | Front-right sensorless XY homing (`X -12.0..214.1`, `Y 17.1..220.4`, `SGTHRS=64`), `Z215.0` post-home backoff off `^PG10`, `limited_corexy` `400 / 15900 / 6600`, smooth shapers `74.6 / 51.0 Hz` |
+| **Materials qualified** | Sunlu ABS (tuned profile), Siraya ASA-GF (first layer), PETG (test cube) |
+| **Next milestone** | Verify hot ABS long-print `btt_eddy` thermal drop with `R5` 35 mm setback, then Phase 6/7 frame & passive hotend swapper planning |
 
 ---
 
@@ -278,6 +278,20 @@ Newest entries at the bottom. "Evidence" points to the repo file, Drive item or 
 - **What changed:** Rewired bed heater load through the external 25 A ReliaBot MOSFET controlled by Octopus Pro `HE0` (`PA0`, per R5 plan in [HE0_revision.md](outputs/AD5M_HE0_wiring_R5/HE0_revision.md)), leaving `BED-OUT`/`PA1` unused. Updated live `bed-heater-check.cfg` on `CurbyServer` to `heater_pin: PA0` and `max_power: 1.0`.
 - **Physically tested?** Yes (Octopus-only bring-up while awaiting replacement EBB42): verified clean switch-on and shutoff at `35 °C`, then ran `PID_CALIBRATE HEATER=heater_bed TARGET=110` (`pid_Kp=71.228`, `pid_Ki=1.153`, `pid_Kd=1099.580`, Octopus MCU steady `~37–40 °C`), wrote the new PID constants into `bed-heater-check.cfg`, and restored full `printer.cfg`.
 
+### 2026-12-13 → 12-14 — Rigid EBB36 V1.2.1 cutover, Z driver moved to `MOTOR0`, front-right homing tuned (✅)
+- **What changed:** Installed rigid-mounted **BTT EBB36 V1.2.1** (`cc1f5c1df4ed`) on `A4T` + `Xol_Carriage_R4`, moved `stepper_z` from `MOTOR5` to `MOTOR0` (`PF13/PF12/!PF14`, `uart_pin: PC4`) for cleaner cabling, and tuned front-right sensorless homing (`X -12.0..214.1`, `Y 17.1..218.5` inside `220.697` stop, `SGTHRS=64`) to avoid rear-left umbilical/PTFE interference. Input shapers tuned to `smooth_mzv @ 74.6 Hz` (X) / `smooth_ei @ 51.0 Hz` (Y), `limited_corexy` `400 / 15900 / 6600`.
+- **Evidence:** [klipper/2026-12-15-trident-kalico/](klipper/2026-12-15-trident-kalico/)
+
+### 2026-12-15 — `AD5M_Trident_Eddy_Mount_R5` installed (`y_offset: 35.0`), full Y travel verified, Z homing backoff added, Eddy recalibrated (✅)
+- **What changed:**
+  - Installed `AD5M_Trident_Eddy_Mount_R5` on `Xol_Carriage_R4`, shifting the cased BTT Eddy Duo to `35.0 mm` behind the nozzle (`x_offset: 0.0`, `y_offset: 35.0`).
+  - Verified full rear Y travel with `MEASURE_GANTRY_TRAVEL AXIS=Y` (with `position_max` widened to avoid premature decel StallGuard trigger): stalled at **`220.412 mm`** (`203.312 mm` span vs. prior `220.697 mm`), confirming zero rear Eddy collision; set `[stepper_y] position_max: 220.4` to use the full travel between solid front/rear stops.
+  - Added post-`G28 Z` backoff (`G1 Z215.0 F600`) inside `[homing_override]` in `motion-check.cfg` so the bed never parks inside the lower optical Z switch beam (`^PG10`), preventing subsequent `G28 Z` runs from starting triggered and retracting upward first.
+  - Updated `[bed_mesh]` (`mesh_min: 15, 53`, `mesh_max: 205, 205`, `probe_count: 31, 25`, `6.33 × 6.33 mm` isotropic grid) and `[screws_tilt_adjust]` (rear screws `Y = 169.0`) in `calibration.cfg`.
+  - Set `tap_speed: 4.0` in `eddy-duo.cfg` (at default `3.0`, test tap 1 peaked at `587` vs. `104` noise, just short of `auto_setup`'s `3×` ratio) and ran `EDDY_AUTO_SETUP` (`60 °C` bed): tap peaks **`837, 823, 824`** (noise `112`) -> **`tap_threshold = 411`**, lift-off stddev **`0.0058 mm`**, calibrated `DC 15` (`0.002..15.000 mm`, `0.010 mm` fit, active for homing & tap) and `DC 16` (`0.009 mm` fit); saved via `SAVE_CONFIG`.
+- **Physically tested?** Yes: `G28` homed cleanly and parked at `Z = 215.0` (`z:open`); `EDDY_TAP` (`X110 Y110`) measured `0.093 mm` mean (**`0.0063 mm` stddev**, `0.135 mm` overshoot); `EDDY_ACCURACY` (`0.5..5.0 mm`) measured **`0.005 mm` stddev at `Z = 2.0 mm`** (`0.011 mm` overall).
+- **Evidence:** [klipper/2026-12-15-trident-kalico/](klipper/2026-12-15-trident-kalico/), [outputs/AD5M_Trident_Eddy_Mount_R5/PRINT_AND_FIT.md](outputs/AD5M_Trident_Eddy_Mount_R5/PRINT_AND_FIT.md)
+
 ---
 
 ## 6. Print and test record
@@ -291,6 +305,7 @@ Newest entries at the bottom. "Evidence" points to the repo file, Drive item or 
 | 2026-11-19 | Sunlu ABS temp test and tuning | Sunlu ABS | 260 / 100 °C | Klipper | ✅ Profile saved | 20 mm³/s, PA 0.02, flow 0.95 |
 | 2026-11-19 | `LINE_PURGE VALIDATE_ONLY=1` | — | — | Kalico | ✅ | Purge macro fix |
 | 2026-12-10 | External bed MOSFET (`HE0`/`PA0`) + `PID_CALIBRATE TARGET=110` | — | — / 110 °C | Kalico | ✅ | `max_power 1.0`; `Kp 71.228 / Ki 1.153 / Kd 1099.580` saved to live `bed-heater-check.cfg` |
+| 2026-12-15 | `MEASURE_GANTRY_TRAVEL AXIS=Y` + `EDDY_AUTO_SETUP` + `EDDY_TAP` + `EDDY_ACCURACY` (`R5` Eddy @ `y_offset 35.0`) | — | 0 / 60 °C | Kalico | ✅ | Y rear stall `220.412 mm` (zero Eddy hit -> `position_max 220.4`); `tap_speed 4.0`, `tap_threshold 411`, `DC 15` (`0.010 mm` fit); `EDDY_TAP` `0.0063 mm` stddev, `EDDY_ACCURACY` `0.005 mm` stddev @ `Z=2.0` |
 | *next* | Full-bed first layer | ABS | 260 / 100 °C | Kalico | | Checks mesh to X 210 |
 | *next* | Long print (≥ 4 h) | ABS / ASA | | Kalico | | Thermal soak, CAN stability, MPC, BED-OUT temperature |
 | *next* | Dimensional cube / shrink check | ABS | | Kalico | | Validates 99.4 % shrink |
